@@ -1,0 +1,11 @@
+CC m k q gcd(m,q) h n initial involution_added d 3 2 9 3 0 243 48 0 56
+CC m k q gcd(m,q) h n initial involution_added d 6 3 13 1 0 1014 142 1 155
+CC m k q gcd(m,q) h n initial involution_added d 9 2 9 9 5 729 124 0 148
+CC m k q gcd(m,q) h n initial involution_added d 8 2 9 1 4 648 120 1 137
+CC m k q gcd(m,q) h n initial involution_added d 8 2 9 1 6 648 125 0 157
+CC m k q gcd(m,q) h n initial involution_added d 10 2 9 1 8 810 140 1 175
+AC columns u n initial involution_added d (1, 2, 4, 7, 0, 0) 7 392 40 0 42
+AC columns u n initial involution_added d (1, 2, 4, 7, 0, 0) 7 392 40 1 43
+AC columns u n initial involution_added d (1, 2, 4, 7, 7, 0, 0) 7 392 46 1 49
+AC columns u n initial involution_added d (1, 2, 4, 7, 7, 0, 0) 7 392 46 0 50
+All chosen examples have exact degree and diameter two.

@@ -1,0 +1,23 @@
+% Unicode fallbacks for the large Latin Modern glyphs used in this paper.
+% These affect text extraction only. No font or mathematical macro is changed.
+\ifdefined\pdfglyphtounicode
+  \pdfgentounicode=1
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{producttext}{220F}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{floorleftbig}{230A}
+  \pdfglyphtounicode{floorrightbig}{230B}
+  \pdfglyphtounicode{radicalbig}{221A}
+  \pdfglyphtounicode{radicalBig}{221A}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{tildewide}{02DC}
+  % A mapsto glyph in this font is the zero-width bar before an arrow.
+  \pdfglyphtounicode{mapsto}{007C}
+\fi

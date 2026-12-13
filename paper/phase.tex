@@ -1,0 +1,192 @@
+\section{Four graphs and a conditional exclusion}\label{sec:phase}
+We need many candidate pairs near each address. We want to forbid very
+few pairs globally, yet forbid the crosses between two different candidates
+near the same address. The tension is resolved by conditioning. First we
+give the algebra responsible for this effect.
+
+\subsection{A quadratic identity}
+Work over a finite field $K$ of odd characteristic. Give $K^7$ basis
+$e_{12},e_{13},e_{14},e_{23},e_{24},e_{34},e_0$. Let $P_i$ be spanned
+by the three edge axes incident with $i$ in this order and one more vector
+\[
+ d_1=e_0,\quad d_2=e_0+e_{34},\quad
+ d_3=e_0+e_{14}+e_{24},\quad d_4=e_0+e_{12}+e_{13}+e_{23}.
+\]
+For $i\ne j$, the two triples span five axes. On the missing axis
+$d_i-d_j$ has coefficient $\pm1$, so the planes span $K^7$ and
+intersect in $Ke_{ij}$. In the indicated local coordinates $(x,y,z,t)$ set
+\[
+\begin{array}{ll}
+ f_1=-xy+xt+yz-yt,& f_2=xz-xt-yz,\\
+ f_3=-xy-xz+yt,& f_4=xy-xt+yz-yt+t^2.
+\end{array}
+\]
+Use the linear forms $L=(0,1,0,0,1,0,-1)$ and
+$R=(-1,0,1,1,0,1,-1)$ in the ambient basis.
+
+\begin{lemma}\label{lem:four}
+For $a_i\in P_i$ with $\sum a_i=0$,
+\begin{equation}\label{eq:four}
+           \sum_i f_i(a_i)=L(a_1+a_2)R(a_1+a_3).
+\end{equation}
+For any nonzero height factors $\gamma_i$ put
+$G_i=\{(a,\gamma_i f_i(a)):a\in P_i\}$.
+Any two different graphs with any two nonzero scalar coefficients
+give a unique decomposition of every target outside a fraction $1/|K|$
+of the front coordinates.
+\end{lemma}
+\begin{proof}
+The last coordinates $t_i$ sum to zero. Writing the earlier end's
+coefficient on each edge as $A,B,C,D,E,F$ in order, the four local
+triples are
+\[
+ (A,B,C),\ (-A-t_4,D,E),\ (-B-t_4,-D-t_4,F),\
+ (-C-t_3,-E-t_3,-F-t_2).
+\]
+Substitution with $t_4=-t_1-t_2-t_3$ reduces both sides to
+$(B+E-t_1-t_2)(-A+C-D+F-t_4-t_1)$.
+For weights $c_i,c_j$ a front fibre runs along
+$(e_{ij}/c_i,-e_{ij}/c_j)$. The quadratic terms on these axes
+vanish. The height slope is
+$\gamma_i\,df_i(a_i;e_{ij})-\gamma_j\,df_j(a_j;e_{ij})$,
+where $df(a;e)=f(a+e)-f(a)-f(e)$. It is constant on the fibre
+and nonzero as a linear form on the input space. Indeed the three
+polar coefficients for the four rows are respectively
+\[
+ (-y+t,-x+z-t,y),\ (z-t,-z,x-y),\
+ (-y-z,-x+t,-x),\ (y-t,x+z-t,y).
+\]
+The induced linear form on the front target therefore vanishes on
+exactly the stated fraction.
+\end{proof}
+
+Take $\gamma_i=\rho_i\in\{1,-1\}$. If the first pair with weights
+$\rho_1,\rho_2$ and the second with weights $-\rho_3,-\rho_4$ have
+the same graph sum, homogeneity and \eqref{eq:four} imply
+\begin{equation}\label{eq:cross}
+ L(\rho_1a_1+\rho_2a_2)\ne0
+     \quad\Longrightarrow\quad R(\rho_1a_1+\rho_3a_3)=0 .
+\end{equation}
+For independent uniform points the event on the right has probability
+$1/|K|$. This is the pair we shall forbid.
+
+Why allow exceptional front coordinates? For each common target
+choose one witness from each side. Once the two selected ends $1,3$
+are fixed, the other two must represent a fixed value. If they did
+so uniquely everywhere, each selected cross would account for at
+most one target. Here the exceptional fibres can have $|K|$ solutions. On the hyperplane of zero slope a single height receives the whole
+line. Thus a $1/|K|$ fraction of crosses can serve almost all targets.
+
+\subsection{Adding other vertices}
+The following enlargement will also be used for a different family
+of graphs. Suppose a fixed finite set of active vertices has graphs
+on $m$-planes in a $(2m-1)$-dimensional front space. We may enlarge
+the dimension to $2m'-1$, leaving the heights unchanged on old coordinates,
+and add any fixed finite number of outside vertices. All pairs with
+an outside vertex then decompose every target uniquely for arbitrary
+nonzero weights. For every previously used active pair the added
+front coordinates have a unique solution independent of the old ones.
+These claims hold over all sufficiently large fields where the input
+configuration exists.
+
+Indeed add $K^{2l}$ and extend each active plane by an $l$-plane $D_i$
+with any two complementary (use distinct scalar slopes). Ignore these
+coordinates in its height. Take $l$ larger than the total number of
+incidences $(b,i)$ of outside and active vertices, and $m'=m+l$.
+Force one column $r_{bi}\in D_i$ into the front plane of $b$ for each
+$i$. Choose all forced columns independent, and for each $b,i$ require
+the other columns $r_{bj}$, $j\ne i$, independent modulo $D_i$.
+Each requirement alone is possible by the dimension choice and
+surjectivity onto the quotient. For each choose a nonzero minor as a
+polynomial in the free coordinates. Their product is nonzero, and
+over sufficiently large fields a nonzero polynomial of bounded degree
+cannot vanish everywhere.
+
+Complete each outside plane with free columns to dimension $m'$,
+requiring every pair involving an outside vertex to span the front.
+For an active partner complete a basis in the quotient by its plane,
+omitting the single forced common column. For two outside vertices
+their combined forced columns are independent and one redundancy is
+allowed in the completed lists. The same product of minors argument
+imposes all these conditions together. Choose linear heights on
+outside planes, nonzero at each $r_{bi}$ and distinct on each mutual
+intersection line of two outside planes. This avoids finitely many
+proper hyperplanes. The height now has nonzero slope on each required
+fibre, since an active height is unchanged along a forced direction.
+No vanishing of the original graphs on their old intersections is
+needed in this argument.
+
+\subsection{A phase on the integers}
+For odd $r$, denote by $[x]_r$ the representative in
+$D_r=\{-(r-1)/2,\ldots,(r-1)/2\}$. A string of such digits in odd
+mixed radices is a unique centred digit in the product radix.
+With two signed inputs a carry, positive or negative, always belongs
+to $\{-1,0,1\}$.
+
+\begin{lemma}\label{lem:phase}
+Given a finite set of labels, $J\ge1$ and $0<\eps<1/2$, there is a
+modulus $m_0$, a probability $w_i$ on $\ZZ/m_0$ for each label, a bad
+set of at most $\eps m_0$ residues and forbidden relations on pairs
+of residues of distinct labels (transposed on reversing order).
+For independent $X_i\sim w_i$ each such relation has probability
+at most $\eps$. For any two distinct labels and signs $\alpha,\beta$,
+\[
+ \PP(\alpha X_i+\beta X_j=t)=(1\pm\eps)/m_0
+\]
+at every good $t$, where $\pm$ denotes two-sided bounds.
+For two disjoint pairs of four distinct labels condition on their
+signed sums being good $t,t'$ with $t'-t$ represented by an integer
+of absolute value at most $J$. The probability that a specified
+cross between the pairs is \emph{allowed} is then at most $\eps$.
+The base construction may use only arbitrarily large odd prime factors.
+\end{lemma}
+\begin{proof}
+Fix one choice of four labels, signs and cross, numbering the chosen
+ends $1,3$. Use \eqref{eq:cross} over a large prime field $\FF_p$
+with $\rho=(\alpha,\beta,-\alpha',-\beta')$ for the two requested
+sign pairs and with the enlargement above. The output has
+dimension $d=2m'$ independent of $p$. Sample a uniform graph point
+at each label. Before each of its $d$ centred $p$-digits insert an
+independent uniform digit in an odd radix $h$. From low to high the
+radices are $h,p,\ldots,h,p$. Work modulo $P_0=(hp)^d$.
+
+For a signed target with buffer digits $b_j$ and field digits $z_j$,
+enumerate the carries $e_j\in\{-1,0,1\}$ entering the field digits.
+Exclude targets where any pair and signs fail unique field decoding
+at some $z-e$. The excluded fraction is $O_{\rm fixed}(1/p)$ by
+Lemma~\ref{lem:four}. Given $e$, the two graph vectors are now fixed,
+with probability $p^{-d}$ for this pair of vectors. The field digits
+give actual outgoing carries
+$c_j(e)=(\alpha a_{1j}+\beta a_{2j}+e_j-z_j)/p$, with $c_0=0$.
+Here the $a$'s denote the two full graph vectors. The top carry is
+ignored. Two uniform centred buffer digits with any signs sum to $v$
+with probability $h^{-1}\Lambda(v/h)$, where
+$\Lambda(x)=(1-|x|)_+$. The hit probability times $P_0$ is exactly
+\begin{equation}\label{eq:triangle}
+ \sum_{e\in\{-1,0,1\}^d}
+ \prod_{j=1}^d\Lambda\big((b_j-c_{j-1}(e))/h+e_j\big)
+                   =1+O_d(1/h).
+\end{equation}
+Each solution has a unique carry string. The $c_j$ may depend on
+the entire string. Replacing them all by zero costs at most $3^dd/h$
+by Lipschitz continuity, after which the three translates sum to one
+at each position. The term $e=0$ is at least $3^{-d}$ for large $h$.
+Conditional on a hit, its probability is therefore at least $3^{-d}/2$.
+
+Also exclude $L=0$ on the original seven target coordinates and
+exclude the lowest buffer within $J$ of either edge, losing
+$O(1/p+J/h)$. Good targets within $J$ have exactly the same field
+digits. Conditional on both hits the two pairs have all $e=0$ with
+probability at least $\kappa=3^{-2d}/4$. Then \eqref{eq:cross} holds,
+so forbid its right hand event for this coordinate. Its unconditional
+cost is $1/p$.
+
+Repeat for every choice, with enough independent copies per choice
+that $(1-\kappa)^b\le\eps$ for $b$ copies. Only then choose all primes
+$p,h$ distinct and sufficiently large. Use the Chinese remainder
+theorem, taking unions of the bad sets and forbidden relations. The
+finite products in \eqref{eq:triangle} and the union bounds meet
+the claimed errors. Conditional on two full residues, the coordinate
+laws still factor and proximity projects to each coordinate. If there
+are fewer than four labels, uniform weights alone suffice.
+\end{proof}

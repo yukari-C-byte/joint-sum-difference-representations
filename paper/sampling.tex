@@ -1,0 +1,191 @@
+\section{Planning whole tuples on short blocks}\label{sec:sample}
+We prove sufficiency of Theorem~\ref{thm:joint}. Work to a prescribed
+accuracy for finitely many bounded continuous tests on fixed length
+layers and finitely many sampled-array tests. Errors described as
+arbitrarily small are obtained by the successive choices below. Include
+tests of the required interval interiors and length cutoffs. We shall
+first build a finite collection of labelled coarse points, called
+ancestors. At one coarse address many distinct plans will be available,
+each addressed by a binary word.
+
+\subsection{Making the rows of a plan agree}
+First fix any short-root cutoffs $R'$ needed for tests. Truncate
+tuples at length $R\ge R'$ and partition type and mark spaces into
+finitely many Borel cells of small diameter. A pattern $\omega$ records
+all lengths, ordered endpoint cells and marks by cell in list order.
+The discarded address mass is at most $2K_0/R$ by \eqref{eq:budget}.
+Consider nonempty patterns of positive mass. Write $g_\omega(u)\,du$
+for their address measures. Each row $j$ (an individual entry with
+its column and index specified) has its own source of candidate pairs.
+By \eqref{eq:root}, the law of one sampled pair restricted to that
+root event, multiplied by $K_0$, projects to $g_\omega(u)\,du$.
+The two operations on that pair may be dependent.
+
+Take a smooth probability density $\psi_\delta$ supported in
+$(-\delta,\delta)$ with $0<\delta<1/8$. Smooth each endpoint of real
+position $x$ independently with density
+\[
+       \phi_x(t)=\psi_\delta(t-2\delta-(1-4\delta)x).
+\]
+The folded signed sum of the two smoothed positions for row $j$ has
+continuous density $b_{\omega j}$ in the preceding mass convention.
+Then $\|b_{\omega j}-g_\omega\|_1\to0$ as $\delta\downarrow0$.
+Indeed, before folding, split by actual column and by orientation
+of a difference. Each original signed address measure is absolutely
+continuous by the address rule. The new one is its near-identity
+affine image convolved with an approximate identity. Translation and
+dilation are continuous in $L^1$ and folding contracts total variation.
+This argument allows atoms in the vertex source.
+
+Set $a_\omega=\min_j b_{\omega j}$ and
+$b_\omega=a_\omega/\max(1,\sum_{\omega'}a_{\omega'})$.
+Then $\sum b_\omega\le1$, each row dominates $b_\omega$, and
+$\sum_\omega\|b_\omega-g_\omega\|_1$ is arbitrarily small. Indeed the
+minimum costs at most the sum of row errors and the excess removed
+by rescaling is bounded by the error of the minima.
+
+\subsection{The sample and its available rows}
+Choose a large number $k$ of small colours and a large block length
+$J\ge5$. Next choose
+\[
+           Q=3^{2e},\qquad T=2^\ell\ge Q+1,\qquad T/Q\approx1
+\]
+arbitrarily large with the ratio arbitrarily close to one, using
+irrationality of $\log_2 9$ and density of irrational rotations.
+Choose $k\ge2$ and $Q$ so that all colour
+pairs can receive words. Take a much larger number $L_0$ of auxiliary labels, then a small
+$\eps>0$, and apply Lemma~\ref{lem:phase}. Finally take a large multiple
+$H$ of $m_0$. We allow $H$ even.
+
+Take $m=\lfloor M\sqrt{QH}\rfloor$ vertices from $\QQ$. Give each
+an independent uniform colour and label. Given position $x$ and label
+$i$, draw its coarse integer $x_v$ independently with probabilities
+proportional, at $0\le z<H$, to
+\begin{equation}\label{eq:sampling}
+                  (m_0/H)w_i(z\bmod m_0)\phi_x(z/H).
+\end{equation}
+The normalizers tend uniformly to one by Riemann summation along
+residue classes. The density relative to drawing $w_i$ and lifting
+uniformly to modulus $H$ is bounded by a constant depending only
+on the smoothing. Each point is inside by at least $\delta H$ up to
+rounding and $|x_v/H-x|\le3\delta$. The expected number of colliding
+point pairs is $O_{\rm fixed}(m^2/H)$. Delete all vertices in such
+collisions later, affecting $o_H(QH)$ pairs in expectation.
+
+For each unordered pair with distinct colours and distinct labels,
+take the unique sign choice making its coarse sum modulo $H$ fall in
+$0<s<H/2$, using equal signs for a sum and opposite signs for a
+difference. Omit zero and the half-period. Each pair gives at most
+one candidate per operation. Divide this positive half into consecutive
+blocks of $J$ addresses and discard an incomplete last block.
+
+For a fixed unordered pair of colours $A_0$, pattern and row, count
+candidates at $s$ whose sampled root specifies that row of the pattern.
+Before any deletions, at a good residue $s\bmod m_0$ the expected
+count is
+\begin{equation}\label{eq:supply}
+ Q\frac{2}{k^2}(1-1/L_0)
+ \big((1\pm\eps)b_{\omega j}(s/H)+o_H(1)\big).
+\end{equation}
+To see this, condition on two different labels $i,i'$ and the original
+record. For a fixed sign choice, sum first over the residue of the first
+point. The second residue is forced. On each such class sum over the
+first lift with mesh $m_0/H$, solving for the second lift modulo $H$.
+The hit probability is the corresponding periodic convolution of
+smoothed densities at $s/H$, times
+\[
+          \frac{m_0}{H}\PP(\alpha X_i+\beta X_{i'}=s\bmod m_0)
+\]
+up to a uniform $o_H(1/H)$ error. The two sign choices together already
+give the folded density. Now use $\binom m2/(K_0 H)\to Q$ and the row
+identity. Variance is at most the mean plus $O_{\rm fixed}(m^3/H^2)$.
+Disjoint pairs are independent. For two different pairs sharing a
+vertex, fix its position and solve the two other positions, each of
+probability $O_{\rm fixed}(1/H)$.
+
+\subsection{Obtaining induced matchings}
+At this point examine \emph{all} candidates, ignoring sampled roots.
+Discard whole blocks meeting bad residues at a cost
+$O(J\eps)+o_H(1)$ in address proportion. For another block the
+following estimates bound the probabilities of further reasons to
+discard it.
+\begin{enumerate}
+\item Two candidates share a vertex. For distinct supports the bound
+is
+\[
+ O_{\rm fixed}(m^3/H^2)=o_H(1).
+\]
+For the same support opposite
+directions cannot both be on the positive half. A sum and a difference
+have determinant $\pm2$ and at most two solutions modulo $H$, giving
+$O_{\rm fixed}(m^2/H^2)$.
+\item Two disjoint candidates repeat a label across the two pairs.
+For any two specified signed addresses return to the independent
+uniform lifts of the phase distributions, at a bounded density cost
+depending only on $\delta$. Conditional on labels distinct within each
+pair the two hit probabilities multiply to at most
+$(1+\eps)^2/H^2$. The prior probability of a shared label is
+$O(1/L_0)$. Summing gives $O_{\delta,M}(J^2Q^2/L_0)$.
+\item Two candidates on four distinct labels have any cross not
+forbidden by the phase. Under uniform lifting, conditioning on the
+two exact sums modulo $H$ conditions the residues just as in the phase
+lemma, since every admissible residue pair has the same number of
+lifts. Use that lemma and sum over the four crosses. The bound is
+$O_{\delta,M}(J^2Q^2\eps)$. The bounded density comparison applies to
+the \emph{joint} event of the two hits and the allowed cross. It need
+not hold with the same constant after conditioning.
+\end{enumerate}
+The last two constants are independent of $L_0,m_0$. Globally disallow
+every phase-forbidden pair wherever its addresses occur. This costs
+$O_\delta(\eps m^2)$ pairs in expectation by \eqref{eq:sampling}.
+Delete point collisions as well. A support is allowed only for distinct
+colours and labels and after these deletions. In each surviving block
+the signed candidates form a matching. The only allowed supports
+entirely in its vertex set are the matching edges themselves. Each
+may occur in another block with the other operation.
+
+\subsection{Assigning words}
+In each good block reserve one of the $T$ words as hidden and split
+the remaining words as equally as possible among unordered colour
+pairs, with the assignment constant throughout the block. At each
+interior address $s$, for each colour pair and pattern, aim for
+\begin{equation}\label{eq:quota}
+ \left\lfloor Q(2/k^2)(1-1/L_0)(1-\eps)b_\omega(s/H)\right\rfloor
+\end{equation}
+different words carrying one whole tuple of that pattern each.
+Their sum fits even the smaller allotment since
+$\lfloor2Q/k^2\rfloor\le\lfloor(T-1)/\binom k2\rfloor$.
+Reduce to the least available row count, then assign candidates
+bijectively row by row. The events for distinct row roles within one
+operation are disjoint. A visible word with no rows means the empty
+tuple. The row on a signed candidate uses the physical column specified
+by the sampled root. Its agreement with the signed coarse address
+away from the two end bands is verified in Section~\ref{sec:integers}. Give every other candidate the hidden word, including at the
+first and last addresses.
+
+Before deletions, the expected shortfall at each good address summed
+over roles and colour pairs and divided by $Q$ is
+$O_{\delta,k,R,\mu,\mathrm{cells}}(Q^{-1/2})+o_H(1)$ by
+\eqref{eq:supply}, its variance bound and rounding. The first constant
+is independent of the later choices $L_0,\eps,m_0$. A discarded block
+costs at most $T$ plans per address and an individually deleted
+candidate at most one plan. Block ends cost $O(1/J)$. Thus the loss
+can be made arbitrarily small in the stated order.
+
+In discarded blocks we make no registrations.
+In surviving blocks register every remaining candidate, including
+those given the hidden word. A support can be registered in two
+blocks, once for each operation. Its words may differ.
+
+With weight $1/(TH)$ per plan at $s/H$, the nonempty pattern measures
+approximate $g_\omega(u)\,du$ for the chosen tests by Riemann summation.
+The prefactor is $(1-1/k)(1-1/L_0)(1-\eps)Q/T$, as close to one as
+needed. The remaining mass is accounted for by the address marginal.
+Simultaneously the original sample approximates the finite array
+tests and the proportions of roots in each fixed cutoff. Their
+empirical averages have variance $O(1/m)$ by dissociation, since
+overlapping index sets have proportion $O(1/m)$. The same conclusion
+holds for vertex tests and label frequencies. Markov's inequality
+on the losses and a finite union bound give one deterministic sample
+with all these properties. Deleting a vanishing fraction of ancestors
+does not affect them.

@@ -1,0 +1,180 @@
+\section{Critical linear images}\label{sec:otherforms}
+The construction admits additional congruence conditions. We use
+them to answer a question about a given collection of limiting
+observations. Which other maps on the same points necessarily take
+many different values?
+
+Fix feasible data in Theorem~\ref{thm:joint}. Let $D$ now denote an
+integer matrix with $r\ge1$ rows and $2r$ columns.
+Write $D(A)=\{D x:x\in A^{2r}\}$, with repetitions allowed.
+Implicit constants may also depend on the fixed mass $M$.
+This size of matrix is critical since there are $O(n^r)$ inputs and
+the natural output box also has volume $O_D(n^r)$.
+Call an operation active if the limiting normalized size of its image
+is positive, counting both signs for differences. This is determined
+by $P$ via bounded nonemptiness tests. Omitted addresses, zero and
+diagonal sums change the counts by $O(1+|A|)$.
+
+\begin{theorem}[Forced images]\label{thm:matrix}%
+A positive lower limit of $|D(A_n)|/n^r$ is forced by the data of
+Theorem~\ref{thm:joint} precisely in the following case. After an
+invertible rational row operation and a permutation of the columns,
+row $i$ has $(1,\sigma_i)$ on pair $i$, zeros on all later pairs,
+and arbitrary entries on earlier ones, with each $\sigma_i=\pm1$
+an active operation. One realizing sequence makes
+$|D(A_n)|=o_D(n^r)$ simultaneously for every other fixed matrix,
+retaining the prescriptions in Theorem~\ref{thm:joint}.
+\end{theorem}
+
+In particular, for a binary form $F_{a,b}(A)=\{ax+by:x,y\in A\}$
+with $|a|=|b|\ne0$ the size is exactly $|A+A|$ or $|A-A|$.
+For $|a|\ne|b|$ all the images can be made $o_{a,b}(n)$ together.
+Kravitz \cite{Kravitz} compares scalar forms, and Pebody
+\cite[Theorem~1.5]{Pebody} allows several full and sparse images
+in a common cyclic group. Even the simultaneous scalar separation
+has this precedent. Here we retain all the prescribed integer data
+and count joint outputs on shared inputs.
+
+\begin{proof}
+\emph{Elimination.}
+For $M=0$ there are $o(n^r)$ input tuples and neither operation is
+active. Assume $M>0$. In the indicated form, preselect a witness pair for each attainable
+value of each operation. Two different strings of values give
+different outputs in the first row where they differ. This yields
+the lower bound $\prod_i|A+\sigma_i A|$.
+
+For the converse, rational row changes preserve cardinality and we
+can clear denominators. Deficient rank gives $O_D(n^{r-1})$ values
+by independent rows. In full rank, make a nonzero row combination of
+smallest support the first row. Support one gives $O(\sqrt n)$ first
+values. On support two we will impose
+sparsity for unequal absolute coefficients. Equal absolute
+coefficients with an inactive sign already give sparsity.
+Either case gives $o(n)$ first values and the other rows cost $O_D(n^{r-1})$.
+For an active pair normalize and remove the first row and both
+columns. If the remainder has the stated form, the original matrix
+does too, since earlier columns are unrestricted. Otherwise its sparse
+bound suffices by enumerating the first pair in $O(n)$ ways, each
+giving a translate of the remaining image.
+
+
+\smallskip\noindent\emph{One construction for all the remaining tasks.}
+For a finite list of matrices perform these reductions first. We need
+only the unequal binary forms and matrices of minimum row support
+at least three. For each such map of rank $r$ and each injection of
+its $2r$ input positions into the $L_0$ auxiliary labels, we provide
+a modulus $W\mid H$ on which the allowed residues of the assigned
+labels give at most $\eta W^r$ outputs. The parameter $\eta$ can be
+arbitrarily small after $L_0$ is fixed. We keep the conclusions of
+Lemma~\ref{lem:phase} by adding independent coordinates with nearly
+uniform signed pair sums. Choose the original primes to avoid all
+prime divisors of the nonzero scalar coefficients and reserve two thirds of
+the relative error for the new coordinates. Their product is combined
+with the old modulus by the Chinese remainder theorem. Bad sets and
+forbidden relations pull back from the old coordinate. Conditioning
+on two full hits leaves the old conditional law unchanged.
+
+\smallskip\noindent\emph{Unequal binary coefficients.}
+A zero coefficient leaves at most $|A|$ outputs. Otherwise interchange
+inputs and negate the form if needed to write it as $dx+by$ with
+$d>|b|\ge1$. Combine all such placements into a single modulus $W$.
+For each form and each ordered pair of distinct labels $(i,j)$,
+give the new coordinate a block of $t$ successive digits of radix
+$d^2$, concatenating the blocks in any order. Thus $W$ is the product
+of the radices. Digits are sampled independently. In this block
+label $i$ uses a uniform digit $u$ from $\{0,\ldots,d-1\}$, label $j$
+uses $dv$ with $v$ uniform on the same range, and every other label
+uses a uniform digit from $\{0,\ldots,d^2-1\}$.
+For \emph{any} two distinct labels and any two signs the digit sum is
+uniform modulo its radix. Indeed either one digit is uniform on the
+whole range or the low digit is determined modulo $d$ and the high one
+then determined modulo $d^2$. Conditional on the lower digits, a carry
+only translates this uniform law. Thus all signed pair sums are exactly
+uniform modulo $W$.
+
+Consider all coarse positions $x_v,x_w$ with labels $i,j$, including
+pairs never used in a plan. In their designated block a raw digit of
+$d x_v+b x_w$ takes at most
+\[
+                 C=(d-1)(1+|b|)+1<d^2
+\]
+integer values, since it is $d(u+bv)$. In reading the entire block
+there are only $O_{d,b}(1)$ possible incoming carries, including
+borrows. The list of its raw digits and this one carry determine all
+its output digits. More explicitly, if $R$ is the product of the lower
+radices, write each input as $r+Rz$ with $0\le r<R$. The block is
+read modulo $d^{2t}$ after division by $R$ and rounding down, and the
+only correction to the linear combination of the two $z$'s is
+$\lfloor (d r_v+b r_w)/R\rfloor$.
+Allowing every digit outside the block, the number of possible
+residues modulo $W$ is at most $O_{d,b}(W(C/d^2)^t)$.
+
+
+\smallskip\noindent\emph{Larger supports.}
+Suppose now that the minimum support is at least three.
+The rational kernel projects onto any two
+coordinates, since a failure would yield a nonzero row combination
+supported on that pair. Choose two vectors in the kernel as rows of
+an integer matrix $V$ with any two columns $v_i$ independent. Each
+minor separately can be nonzero, so avoid the zero set of their
+product over the rationals and clear denominators.
+
+For finitely many such tasks and every injective assignment of the
+$2r$ columns to auxiliary labels, add one more independent phase
+coordinate. Here $p$ is a phase prime, fixed before the last
+amplification. Take the primes $h,p$ distinct across all such placements and
+coprime to the earlier moduli. Over $\FF_p$ each assigned label
+takes a uniform point $t_i v_i$ on its line. Use new distinct lines
+for other labels. Choose $p$ large enough to preserve all minors.
+Pack the two field digits with independent preceding uniform
+$h$-buffers as in \eqref{eq:triangle}, modulo $m_1=(hp)^2$.
+Every two labels with any signs are complementary in the field.
+Hence every signed pair probability is within relative $18/h$
+of uniform, without exceptional residues. Make the relative
+error of the entire new product at most $\eps/3$, by taking all
+$h$ sufficiently large. Together with the original $\eps/3$ error
+this gives the required $\eps$.
+
+Write $d_i$ for column $i$ of $D$. The combined field map on these
+labels has columns $d_i\otimes v_i$ with sum zero since $DV^\top=0$.
+Its image has size at most $p^{2r-1}$. For each output row, a true
+carry into either field digit is bounded in terms of the sum of
+absolute coefficients, by centred division at each radix. Hence
+the possible field outputs in the packed integer calculation lie
+in a bounded number of translates of that image. Allowing every
+buffer output gives at most
+\[
+                 O_D(h^{2r}p^{2r-1})=O_D(m_1^r/p)
+\]
+residue vectors. Use $W=m_1$ for this placement.
+
+\smallskip\noindent\emph{Counting lifts.}
+The position weights in \eqref{eq:sampling} can only restrict these
+residue supports. There are $O_D((H/W)^r)$ possible lifts per output
+residue vector, since every coarse coordinate is $O_D(H)$.
+Write $D_{\rm mid}$ for the radix denoted by $D$ in \eqref{eq:integer}.
+A descendant lies within $B_* D_{\rm mid}$ of $B_*D_{\rm mid}x_v$.
+Therefore each placement contributes at most
+\[
+   O_D\big(\eta W^r(H/W)^r(B_*D_{\rm mid})^r\big)=O_D(\eta n^r)
+\]
+actual outputs. The constant is independent of all other placements.
+Repeated labels among the inputs account for
+$O_D(n^r/L_0)+o(n^r)$ tuples by the label frequencies and equal
+copy counts, and changes to $o(\sqrt n)$ points affect $o(n^r)$
+tuples. At each accuracy take $L_0$ large for the current finite
+list, then choose $t$ and the new primes large enough to sum
+the errors over all placements, before taking $H$ large.
+Include the finitely many reductions above and the binary tasks
+in the same phase. Exhaust the matrices by diagonalization.
+\end{proof}
+
+No rate uniform in the matrix is asserted.
+For example, the rows $(1,0,1,1)$ and $(0,1,1,-1)$ give the map in
+the introduction. No nonzero linear combination is supported on
+two or fewer coordinates. For any nonzero rational projection the
+coefficients are $(u,v,u+v,u-v)$. If $u+v\ne0$, identify the first two
+inputs and fix the fourth, obtaining a translate of $(u+v)(A+A)$.
+Otherwise fix the last two inputs to get a translate of $u(A-A)$.
+Thus with both signs active all these projections have order $n$,
+even in the sparse realization.

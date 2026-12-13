@@ -1,0 +1,216 @@
+\section{Actual integer lists at every scale}\label{sec:integers}
+\subsection{Compressing the addresses of discarded pairs}
+The construction so far controls only retained fine pairs. Give each
+other unordered pair of fine vertices, including pairs with equal
+ends, a private digit position. Add one more position, making $b$
+positions in all. In each position use the enlarged sets of
+Lemma~\ref{lem:buffer}, now with a new parameter $p$ on a fixed
+arithmetic progression, radix $p^2$ and a distinct colour for every
+fine vertex. Make only the vertices of the corresponding discarded
+pair short, and make all vertices long in the extra position.
+With $B_*=p^{2b}$ (also denoted $B$ when used as a numerical radix),
+each middle integer produces all points
+\begin{equation}\label{eq:integer}
+ X=B_*(D x_v+f)+v',\qquad v'\in D_{B_*},\qquad N_p=B_*DH,
+\end{equation}
+where $v'$ ranges over the prescribed strings. Distinct points follow
+by centred decoding, including the distinct coarse integers. By the
+inward margin all lie in $I_{N_p-1}$. Each middle integer produces
+$(1+O_{\rm seed}(1/p))\sqrt{B_*}$ points, uniformly for the fixed
+finite construction, called the seed. Only $p$ now tends to infinity.
+
+Every retained fine pair is eligible in every position. Given any
+$j\in D_{B_*}$ solve from the bottom using full modular coverage.
+The result is $j+B_* e_0$ for some actual $e_0\in\{-1,0,1\}$.
+There are $(1+O_{\rm seed}(1/p))B_*$ pairs of strings, so all but
+$o_p(B_*)$ residues have exactly one solution simultaneously for
+all retained pairs and signs. The fine pair was chosen independently
+of $e_0$, and \eqref{eq:middle} accepts the resulting input. If the
+signed coarse sum for a row is $s+kH$, we obtain
+\begin{equation}\label{eq:integerrow}
+          \sigma_1X_1+\sigma_2X_2=B_*(Ds'+z)+j+kN_p .
+\end{equation}
+Conversely a retained representation must first give the requested
+$j$, hence an actual $e_0$, and the forced reading of
+\eqref{eq:middle} identifies the row. This proves uniqueness on
+the good requests.
+
+In the private position of a discarded pair, two short digits and
+a carry give $O_{\rm seed}(p)$ possible output digits modulo $p^2$.
+Even allowing every other digit and all signs, all discarded pairs
+together hit $O_{\rm seed}(N_p/p)$ integer addresses. This count follows first modulo $B_*$,
+then by allowing $O(DH)$ lifts per residue. The number of
+entries there need not be small. This also deals with self-pairs,
+pairs of descendants of one ancestor, and supports never assigned
+to any block.
+
+\subsection{Aligning different real addresses}
+For every sufficiently large $N=n+1$ take the last admissible
+$N_p\le N$. Since $b,D,H$ and the progression are fixed,
+$\Delta=N-N_p=O_{\rm seed}(p^{2b-1})=o_p(B_*)$.
+Read the positive half-period at
+\[
+       U=B_*(Ds'+z)+j,\qquad
+       |j|\le (B_*-1)/2-4\Delta-2 .
+\]
+Use $0<s'<H/2$ internal to a good block as above.
+For an actual signed solution at $U+kN$ we have $|k|\le3$.
+The old request is $U+k\Delta$, leaving $s',z$ unchanged.
+In \eqref{eq:integerrow} replace $j$ by $j+k\Delta$, with the
+period number of \emph{that row}. Conversely a true solution,
+using its own $k$, decodes at the shifted request, and
+\eqref{eq:integerrow} forces its coarse period number to be this $k$.
+Only a bounded union of translates of the exceptional
+$o_p(B_*)$ residues can cause nonuniqueness. The lost seams have
+total size $o_p(N)$ in a number of intervals bounded in terms of
+the seed.
+
+\begingroup
+\centering
+\medskip
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Column & 1&2&3&4&5&6\\
+\midrule
+Actual address & $U$ & $N-U$ & $N+U$ & $2N-U$ & $U$ & $N-U$\\
+Signed quantity & $S$ & $-S$ & $S$ & $-S$ & $d$ & $-d$\\
+$k$ & $0$ & $-1$ & $1$ & $-2$ & $0$ & $-1$\\
+\bottomrule
+\end{tabular}
+\par\nobreak\medskip
+\endgroup
+\noindent
+Here $S$ is the actual sum and $d$ the positive difference. Signed
+reading is unrelated to the order chosen for an entry. To verify
+the column, first restrict $U/N$ to $[\lambda,1/2-\lambda]$.
+The possible scaled addresses within an operation are separated by
+at least $2\lambda$. Each descendant lies in real position within
+$3\delta+O(1/H)+o_p(1)$ of its ancestor's original position.
+Folding is Lipschitz, so the folded coordinate also differs from
+the original root address by at most $6\delta+O(1/H)+o_p(1)$.
+Take $\delta,1/H$ sufficiently small compared with $\lambda$ and
+then $p$ large. The assigned column is forced, and a row is counted
+only once. The bands at zero and at half-period can have arbitrarily
+small measure. This check also applies when constructing a row
+forward, since its signed coarse sum already fixes its $k$.
+
+Assign each point its original vertex mark. For every pair of
+different ancestors keep its sampled orders and own marks for both
+operations. For pairs with the same ancestor choose arbitrary records.
+At accurate requests put the entries in plan order.
+Other lists can be ordered arbitrarily, retaining the own records.
+By the pattern cells all entries of a good tuple approximate the
+planned ones. The plans have weights $1/(TH)$ up to the errors
+already bounded. Here $1/H$ comes from the $DB_*$ addresses per
+coarse residue, $1/T$ from word selection, and $N_p/n\to1$.
+The assignment of empty tuples is determined by subtracting nonempty
+measures from the address marginal. Since $\int |B|\,dP\le2K_0$
+and the empirical first moments are bounded by pair counting, tails
+of the tuple \emph{address} laws are uniformly small. Thus these
+approximations give \eqref{eq:fold} in the limit.
+
+\subsection{Pointwise repair}
+\begin{lemma}\label{lem:repair}
+For $G$ integer intervals each of length at most $B_1$ addresses,
+$GB_1=O(n)$, all demands of size at most $d_0$ on their union
+can be met up to actual capacity by adding
+$O_{d_0}(\sqrt{GB_1}+G+1)$ points, for either operation.
+\end{lemma}
+\begin{proof}
+For sums split at $n$ and reflect the upper part by $s\mapsto 2n-s$
+and $x\mapsto n-x$. On the lower part first insert a fixed initial
+interval to handle all small addresses at full capacity. Choose
+$R_1>2d_0+2$. Beyond this prefix cut the intervals into pieces of
+length at most $L=\lceil\sqrt{GB_1}\rceil$ for nonempty input.
+For a piece starting at $a>R_1$ realize $a+j$ by
+\[
+                       (a-t,j+t),\qquad 0\le t<R_1.
+\]
+All points lie in the window for large $n$. At most one $t$ gives
+equal ends and at most two give any unordered pair. The second
+coordinate pool is shared across pieces. The first costs a constant
+per piece, of which there are $O(G+GB_1/L)$. This works for both
+sum conventions. For a positive difference $d$ ask for ordered sums
+at $n-d$, using all $n-d+1$ ordered pairs if this capacity is small.
+Insert the points and their reflections. Each ordered decomposition
+$x+y=n-d$ gives a distinct positive difference $(n-x)-y=d$.
+\end{proof}
+
+For lower bounds work with the existence guarantee on a whole
+remaining $j$-interval for each $(s',z)$. Extra representations and
+the discarded pairs cannot hurt. Include in the planning tests
+the indicators of insufficient length inside each limiting interval,
+trimming arbitrarily small neighbourhoods of its endpoints. These
+are continuity tests because the address marginal has no atoms and
+lengths are discrete. The true interval ends converge after scaling,
+and only a fixed number of pieces can straddle each end. Consequently
+the unguaranteed main pieces, including the bad blocks and bad
+word requests, have $G B_*=O(\eta n+B_*)$ with $\eta$ tending to
+zero with the planning error and the trimming widths. Indeed each
+untrimmed inner piece has length at least $B_*/2$, and we charge a
+full piece for each failed request. There are only six columns and
+finitely many intervals. The two end bands, uncovered coarse
+boundary residues and their reflections use boundedly many intervals
+of total length $O((\lambda+1/H)n)+o_p(n)$. The seams and final
+remainder have a seed-bounded number of intervals of length $o_p(n)$.
+Apply the lemma separately to these classes. For fixed seed $G$ is
+bounded and the normalized cost is
+\[
+ O_{d_0}\big(\sqrt{\eta+1/(DH)}+\sqrt{\lambda+1/H}\big)+o_p(1),
+\]
+with fixed interval data understood. This explains why control of
+isolated missing addresses by their proportion alone would not suffice.
+All repairs together cost $o(\sqrt n)$ in the final limit.
+
+\subsection{Reading back the same sampled array}
+Here and below a vanishing error for fixed seed is taken
+before the accuracy of the seed increases.
+The number of ancestors is $(M+o(1))\sqrt{QH}$ and their copy
+counts are uniformly $(1+o_p(1))\sqrt{DB_*/Q}$. Hence the
+normalized cardinality tends to $M$ and the point law tends to
+$\mu$. Without hard demands we may insert or delete $o(\sqrt n)$
+points to obtain $k_n$ exactly. This or the repairs change only
+$o(n)$ pairs and touch $o(n)$ tuples, with all unaffected orderings
+kept. Fresh marks may be arbitrary.
+
+For fixed sample size, sampling actual vertices couples to uniform
+different ancestors with error tending to zero, by the equal copy
+counts, the negligible edits and the vanishing probability of a
+repeated ancestor. Fix a cutoff $R'$ for the total length of a
+rooted tuple. For one operation, the proportion of actual pairs
+with a root at most this long tends to the mass of the corresponding
+part of the right hand side of \eqref{eq:root} divided by $K_0$.
+This follows from the list law, counting only bounded layers.
+The proportion in the sampled ancestor array tends to exactly the
+same number by concentration and \eqref{eq:root}.
+
+On an accurate short tuple every actual entry is coupled to its
+own ancestor row, with the same column and index and the whole
+root in the prescribed cells up to the small position errors.
+Contaminated or edited addresses lose at most $R'$ short entries
+each on the actual side. Hence the coupled short roots already
+account for the actual short mass up to vanishing error. Subtracting
+the equal limits proves that the unmatched ancestor short mass
+also vanishes. This reasoning controls both directions without
+bounding the number of entries at long addresses. The marks and
+endpoint orders of the sampled pair persist on all layers, with
+folded addresses controlled by \eqref{eq:own}. Let $R'$ increase.
+All longer roots approach the point at infinity in the compactified
+coordinate. Take a union bound over both operations and the finitely
+many sampled pairs. This gives the prescribed joint array, including
+its shared-vertex dependencies.
+
+\begin{samepage}
+More formally, exhaust countable determining tests on the compact
+layers and finite sample spaces. At each accuracy first fix short
+cutoffs, tuple cutoff, cells and end bands, then the smoothing, colours
+and block length, $Q,T$, labels, phase and coarse period, in that
+order. Choose the field for the bits, the orbit planes and the
+buffers. All are fixed before the last progression parameter grows.
+Increase the threshold in $n$ to meet all tests of this accuracy
+for every larger $n$, then pass to successive accuracies by a diagonal
+choice.
+
+This completes the proof of Theorem~\ref{thm:joint}.\qed
+\end{samepage}

@@ -1,0 +1,160 @@
+\section{Signed carries and the common word}\label{sec:buffers}
+A digit standing for a field coordinate must be interpreted modulo
+three. An integer representation brings an actual carry into it.
+We interpose buffers so that the carry out of each buffer can be
+predicted before its incoming carry is known.
+
+\begin{lemma}[Centred buffers]\label{lem:buffer}
+For finitely many colours indexed by positive integers and any
+$\xi>0$, take all sufficiently large $r$ on a fixed arithmetic
+progression of odd integers. With $P_0=r^2$ each colour has a long
+and a short symmetric subset of $D_{P_0}$ of size $r$. A pair is
+eligible if the colours differ and at least one version is long.
+For a common set of at least $(1-\xi)P_0$ requests $t\in D_{P_0}$,
+for every eligible pair, both choices of each sign and every
+$e\in\{-1,0,1\}$ there is exactly one digit pair satisfying
+\begin{equation}\label{eq:buffer}
+                  \sigma_1 f_1+\sigma_2 f_2+e=t+P_0 c
+\end{equation}
+for some integer $c$. This $c$ depends only on the unordered pair
+of versions with their colours and on $t$. It is zero with just
+one long version. Symmetric enlargements by $O_{\rm fixed}(1)$
+digits cover every residue for every eligible pair and incoming carry,
+without a uniqueness requirement. Short versions, even enlarged,
+are contained in $[-C r,C r]$ for a fixed $C$.
+\end{lemma}
+\begin{proof}
+Use slope $u=R_0^i$ for the long version of colour $i$ and $u=0$
+for every short version. Order any eligible pair as $u<v$.
+Given a small $\tau>0$, first choose the integer $R_0$ and then a
+common multiple $L$ of all $v-u$ so large that for every pair
+\[
+           \frac{u}{v-u}<\tau,\qquad \frac{uv}{L(v-u)}<\tau.
+\]
+Each nonzero slope divides $L$ by pairing it with a short version
+of a different colour (the one-colour assertion is vacuous).
+Take $r\equiv1\pmod{2L^2}$. With brackets denoting centred residues
+and fractions read modulo $r$, use the $r$ digits
+\[
+                 F_u(x)=x+r[ux/L]_r,\qquad x\in D_r .
+\]
+These are symmetric and distinct. They form a progression modulo
+$r^2$ since $F_u(x)\equiv (1+r[u/L]_r)x$. Thus we need only plus signs.
+
+For any $e$ write $t=t_0+rt_1$ in centred digits. Solve
+\[
+      x+y\equiv t_0-e,\qquad (ux+vy)/L\equiv t_1\pmod r.
+\]
+The determinant is a unit. For the centred solution let
+$c_1=(x+y+e-t_0)/r\in\{-1,0,1\}$. Replace $x,y$ by
+$x+c_1 L/(v-u),y-c_1 L/(v-u)$. The integer low sum is unchanged
+and the high sum decreases by $c_1$ modulo $r$. Extending the
+parameter intervals by $L$ at each end and centring the resulting
+progression modulo $r^2$ therefore gives full coverage, with short
+digits still $O_L(r)$. Without extension the construction fails on
+at most $O_L(r)$ targets, since the initial solutions run bijectively
+over $D_r^2$. As there are $r^2$ pairs, at most $O_L(r)$ targets
+have extra solutions. Discard all these exceptions for every $e$.
+
+It remains to predict the carry. Start with the solution for zero
+input. To accommodate $e=1$ change its two low digits by
+\[
+              -1-a,\quad a,\qquad a=(1-r)u/(v-u).
+\]
+Their high digits then change modulo $r$ by $-b,b$, respectively,
+where $b=(1-r)uv/(L(v-u))$. These are integers since $v-u$ divides
+$L$. The low changes sum to $-1$ and the high changes sum to zero.
+For $e=-1$ negate both changes. Outside a proportion
+$O(\tau)+O_L(1/r)$ all changes hold over the integers without wrapping:
+exclude low digits and long high digits within $1+\tau r$ of an end.
+Indeed a long high digit permutes the $r$ residues as its parameter
+varies, and we can bound bad targets by counting input pairs.
+Short high digits stay zero. Uniqueness now gives the same top carry
+for all inputs. With one long digit the short one has magnitude at
+most $r/2$, so also excluding targets within $r$ of the ends of
+$D_{r^2}$ forces this carry to vanish. Take a finite union and
+choose $\tau$ small, then $r$ large.
+\end{proof}
+
+\subsection{Reading the two layers in the presence of carries}
+Expand $Y,Z'$ into ternary digits in bases respecting the individual
+blocks and private planes. Place a buffer of radix $P_0$ immediately
+below each ternary digit and one more at the very top. The total radix is
+\[
+               D=P_0(3P_0)^{a_Y+a_Z}.
+\]
+Use the original buffer sets independently at each position.
+Each ancestor has exactly
+\[
+             3^{a_Y/2}3^{a_Z/2}r^{1+a_Y+a_Z}/\sqrt Q
+                        =\sqrt{D/Q}
+\]
+distinct words $f\in D_D$, giving integers $D x_v+f$.
+The following rules specify the colours and versions.
+\begin{enumerate}
+\item Below a $Y$ digit use a distinct colour per ancestor. For
+each edge in its block choose one end short and the other long.
+All other ancestors are long. Inducedness excludes a different allowed
+edge with both ends short.
+\item Below a $Z'$ digit give each fine vertex its own colour. On a
+private plane of an orbit put its first ends short, all others long.
+These first ends descend from a single ancestor, so no retained pair
+has both ends short. Elsewhere use all long versions.
+\item At the top use the small colours from Section~\ref{sec:sample},
+all long. Retained pairs have distinct small colours.
+\end{enumerate}
+After fixing the fields and all labels, take the buffer accuracy so
+high that the union of failures on a uniform word request is as small
+as desired.
+
+Fix a coarse request $s'$ strictly inside a good block, omitting its
+first and last addresses. Let $z\in D_D$ be a uniform word request.
+For now restrict attention to retained pairs. Conditional on all buffer
+requests the ternary digits are independent uniform. On good buffers
+we know their outgoing carries once their incident colours and versions
+are known. For each candidate subtract these carries modulo three
+from the $Y$ requests. This uses only ancestor data. In the current
+block all corrections at its own bits are zero. Thus \eqref{eq:square}
+reads the same binary word for the whole block. Off this block the
+corrections can vary by candidate. They are translations fixed under
+the conditioning. The zero tests in \eqref{eq:square} and the
+opposite-sign exceptional hyperplanes together cost
+$O_{\rm fixed}(1/|K|)$, since the number of candidates and bits
+was fixed before choosing $K$. We may exclude them simultaneously.
+Before excluding the off-block exceptions each given word has
+probability $(1-1/|K|)^\ell/T$, by the two equally numerous
+nonzero square classes. Discard the hidden word at cost at most $1/T$.
+
+The top carry $c_{\rm top}$ is now known. It uses the colour pair
+assigned to this visible word throughout the block and the top
+request alone. Put
+\begin{equation}\label{eq:translate}
+                         s=s'-c_{\rm top}.
+\end{equation}
+Every candidate of the specified word at $s$ has exactly $T$ solutions
+in $Y$, all retained, in one exchange orbit. For each such fine pair
+compute the buffer corrections to $Z'$. They may differ between pairs,
+but all are zero on that orbit's private plane. Lemma~\ref{lem:slots}
+therefore gives at least one successful state per row. Conditional on
+the buffers and $Y$ the $Z'$ requests are uniform. By \eqref{eq:repeat}
+at most a fraction $R(Q^{-2}+(T-Q-1)/Q)$ can give any extra state
+in the selected plan. We sum only over its at most $R$ rows,
+after finding the word and $s$, never over all the orbits.
+
+For each successful state the ternary digits are fixed. Given any
+actual bottom input $e_0\in\{-1,0,1\}$, solve the buffers from the
+bottom up. Lemma~\ref{lem:buffer} gives the predicted corrections
+and unique digits at every step. The same fine pair works for all
+three inputs, with
+\begin{equation}\label{eq:middle}
+           \sigma_1 f_1+\sigma_2 f_2+e_0=z+D c_{\rm top}.
+\end{equation}
+Conversely every retained solution has a top carry of size at most one,
+so its signed coarse residue lies in this block. It must decode the
+same word, then the same colour pair and $s$, and finally one of the
+states just described. This also proves that an empty plan gives no
+retained solution. For fixed $z$ the shift \eqref{eq:translate} is
+constant across the block. It loses only $O(1/J)$ of the plans at
+the ends. The uniform word weights above, with all exclusions charged
+in total variation of the finite plan counts, preserve the pattern
+approximations of Section~\ref{sec:sample}.

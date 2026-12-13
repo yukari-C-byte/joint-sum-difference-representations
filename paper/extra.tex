@@ -1,0 +1,109 @@
+\subsection{Energy and two column bases}
+Let $E(U)$ count ordered solutions of $a+b=c+d$ in $U$.
+\begin{corollary}\label{cor:aligned}
+Every admissible weak law with a nonzero source has a realization
+such that for every fixed $0<\theta\le1$ the ordered additive energy
+satisfies
+\[
+          \inf_{\substack{U\subseteq A_n\\|U|\ge\theta |A_n|}}
+                   E(U)/n\longrightarrow\infty .
+\]
+In particular this can hold when $|A_n|=\lfloor\sqrt n\rfloor$,
+$|A_n+A_n|\sim n/2$ and $|A_n-A_n|\sim n$ simultaneously.
+\end{corollary}
+
+\begin{proof}
+For any nonempty $U\subseteq A_n$ put $r(t)=|\{(x,y)\in U^2:x-y=t\}|$.
+Applying Cauchy--Schwarz to the multiplicities of $x+2y$ and then to
+the two difference counts obtained by equating two such values gives
+\[
+ \frac{|U|^4}{|F_{1,2}(A_n)|}
+ \ \le\ \sum_{t\in\mathbb Z} r(t)r(2t)
+ \ \le\ \sum_{t\in\mathbb Z} r(t)^2=E(U).
+\]
+Here $F_{1,2}(U)\subseteq F_{1,2}(A_n)$. Theorem~\ref{thm:matrix}
+makes the first expression grow faster than $n$ uniformly over the
+stated subsets. For the example take source $dx$ on $[0,1]$. Use singleton
+lists with probabilities $\min(s,2-s)/2$ at a sum $s\in[0,2]$ and
+$1-d$ at a positive difference $d\in(0,1]$, and empty lists otherwise.
+These probabilities are precisely the address densities of the two
+pair budgets. Fill the singletons by disintegration of those budgets
+and couple the six columns independently given the folded address.
+Integrating gives occupied mass $1/2$ on each side, before reflecting
+positive differences. The cardinality prescription is available
+without pointwise requirements.
+\end{proof}
+
+The divergence here is a choice of realization. In the example each of the
+six limiting lists has length at most one. The mixed sum in the proof
+still diverges after normalization by $n$ even on restricting to
+$t\ne 0$ with $r(t),r(2t)>K$ for any fixed $K$, since the discarded
+terms contribute at most $(1+2K)|U|^2$.
+
+\begin{proposition}\label{prop:bases}
+There are two sequences along common scales, of the same sizes with
+the same limiting point, list and sampled-array laws, both signs
+active, with the following properties for every fixed $r\times 2r$
+integer matrix $D$.
+\begin{enumerate}
+\item If its columns cannot be partitioned into two rational bases,
+both images have size $O_D(n^{r-1/2})$.
+\item For the triangular form of Theorem~\ref{thm:matrix} both have
+size of order $n^r$.
+\item In all other cases the first has size of order $n^r$ and the
+second has size $o_D(n^r)$.
+\end{enumerate}
+The first sets are Sidon. The second have no Sidon subsets of positive
+relative size.
+\end{proposition}
+\begin{proof}
+The first estimate holds for any $O(\sqrt n)$ points in $I_n$, with
+the size bound understood in the constant. By the matroid partition
+theorem \cite{Edmonds}, failure of a partition gives a set of columns
+$J$ of rank $s$ with $|J|>2s$. Fixing the remaining inputs gives
+$O_D(n^s)$ values by projection to independent rows. There are only
+$O(n^{r-|J|/2})$ choices of the fixed inputs.
+A triangular matrix as in the theorem has two bases, by choosing
+one column from each pair and then the others.
+
+For $D=(B\ C)$ with invertible blocks we use the energy bound
+of \cite[Section~3, application to sums of images]{Deficits}. For
+$\varnothing\ne U\subseteq A$,
+\[
+                         |D(A)|^{1/r}\ge |U|^4/E(U).
+\]
+Indeed, with $R(z)=\prod_{i=1}^r r_{U-U}(z_i)$ and $r_{U-U}$ the
+ordered difference count, equal outputs on $U^{2r}$ are counted by
+$\sum_{Bz=-Cw}R(z)R(w)$. The relation is a partial bijection on
+integer vectors, so this is at most $\sum_z R(z)^2=E(U)^r$.
+Cauchy--Schwarz on the output multiplicities gives the assertion.
+
+For odd primes $p$ take $n=2p^2$ and the Erd\H{o}s--Tur\'an
+set \cite[Section~I]{ET}
+\[
+             A=\{2pj+(j^2\bmod p): 1\le j<p\},
+\]
+using least nonnegative residues. The sum of two elements recovers the
+sum of their indices by integer division by $2p$, then the sum of
+their squares modulo $p$. These determine the product modulo $p$
+and hence the unordered pair. All positive differences are also
+unique. Thus $E(A)=2|A|^2-|A|$ and the point limit is $dx/\sqrt2$.
+Take trivial marks and put the smaller element first. Pass to a common
+subsequence on which the six-list and all sampled-vertex laws converge.
+Such a subsequence exists by compactness at bounded lengths and a
+diagonal choice over sample sizes.
+
+Both signs are active. For the second sequence realize these
+very laws by Theorem~\ref{thm:matrix} on all large scales with
+$k_n=\lfloor\sqrt{n/2}\rfloor-1$, and then restrict to this subsequence.
+The sizes agree there. The estimate with $U=A$ gives the large
+images for the first sequence. The proof of Corollary~\ref{cor:aligned}
+applies to the second since it compresses $F_{1,2}$.
+Any positive proportion Sidon subset would have energy $O(n)$.
+\end{proof}
+
+In particular the two blocks of the example in the introduction
+have determinants $1,-2$. The positive-density alternative here
+uses specific data from a Sidon sequence. Only the simultaneous
+sparsity assertion of Theorem~\ref{thm:matrix} applies to
+\emph{arbitrary} admissible data outside the forced class.

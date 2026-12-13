@@ -1,0 +1,261 @@
+\section{The joint realization theorem}\label{sec:statement}
+\subsection{Lists at an address}
+Fix nonempty compact metric spaces $Z,C$. A~point~$a$ has type
+$z_a=(a/n,\zeta_a)$ in $E=[0,1]\times Z$. The point measure is
+$\mu_n=n^{-1/2}\sum_{a\in A}\delta_{z_a}$. Throughout, $\mu_n$ converges
+weakly to a finite positive measure $\mu$ (possibly zero). Write
+\[
+ M=\|\mu\|,\quad K_0=M^2/2,\quad
+ K_\mu=\tfrac12\pi_\#(\mu\otimes\mu),\qquad
+ \pi:E^2\longrightarrow E^2/\mathfrak S_2 .
+\]
+Thus $K_\mu$ records unordered pairs, with multiplicity even at coinciding
+types. For each unordered pair of distinct points, make an entry at
+$s=a+b$ and one at $d=|a-b|$. Each entry is the two types in a chosen
+order and a mark in $C$. Choose orders and marks once before sampling. These are free
+choices, possibly different for the two operations. In particular
+no mark is required to coincide with an arithmetic residue. Put \emph{all} entries at an address into a list in any
+order. The sum lists may also include every diagonal pair, according to
+a convention fixed in advance. There is no list at difference zero.
+
+Let $N=n+1$. At $1\le U<N/2$ read the following tuple, using an empty
+list outside the physical range,
+\begin{equation}\label{eq:fold}
+ \begin{aligned}
+ B_U&=(L^+_U,L^+_{N-U},L^+_{N+U},L^+_{2N-U},L^-_U,L^-_{N-U}),\\
+ P_n&=\frac1n\sum_{1\le U<N/2}\delta_{(U/N,B_U)} .
+ \end{aligned}
+\end{equation}
+Each list space is the topological disjoint union of its compact
+length layers, including length zero. We use weak convergence against
+bounded continuous functions. Write $B=(L_1,\ldots,L_6)$, $|B|=\sum|L_l|$.
+A candidate limit $P$ must have first marginal $du$ on $[0,1/2]$,
+of mass $1/2$. Its entries must satisfy the following \emph{address rule}
+almost everywhere. For their real positions $x,y$, the sum in columns
+$1$ to $4$ and the absolute difference in columns $5,6$ must equal
+\[
+             u,\quad 1-u,\quad 1+u,\quad 2-u,\quad u,\quad 1-u
+\]
+respectively. Write $l\in+$ for the first four columns and $l\in-$
+for the last two. For $\tau\in\{+,-\}$ let
+\[
+ I_\tau=\int\sum_{l\in\tau}\sum_{j=1}^{|L_l|}
+        \delta_{\pi(\mathrm{ends}(L_{l,j}))}\,dP(u,B).
+\]
+An item is counted each time it occurs.
+
+\subsection{Observation from sampled vertices}
+Suppose $M>0$. Sample a fixed number of labelled vertices uniformly
+without replacement. Keep their types, and for every pair keep its own
+endpoint order relative to the labels and its mark for each operation.
+These data survive even when the two limiting types coincide. For each
+operation also record the folded address and the \emph{root}
+$(B,l,j)$, consisting of the whole tuple, the column and the index of
+the entry. In the limit, the pointed tuple itself must obey the
+address rule at the reported coordinate. Use the one-point compactification of the disjoint union
+of the compact layers of such roots. Thus total length tending to
+infinity gives the state $\infty$. The folded address
+is $\dd((a\pm b)/N,\ZZ)$. At multiples of $N/2$ use an isolated
+dummy root of vanishing probability.
+The observation does not identify an endpoint of another entry with
+an external sampled label. Array convergence means joint weak
+convergence on every fixed finite label set. The dummy is only a
+finite-sample convention and is excluded from candidate laws.
+
+A candidate law $\QQ$ is a consistent family on every finite labelled
+set, exchangeable under relabelling and \emph{dissociated}, meaning that
+the records induced by disjoint label sets are independent.
+Its one-vertex law must be $\mu/M$. At every pair with real positions
+$x,y$ require, \emph{including at infinite roots},
+\begin{equation}\label{eq:own}
+          u_+=\fold{x+y},\qquad u_-=\fold{x-y}.
+\end{equation}
+At finite roots the operation, address and own ordered entry must agree
+with the indicated entry of the tuple. All such equalities are almost
+sure. Write $Q_\tau$ for the marginal law at one pair of its own ordered
+entry, folded address and root for $\tau$, forgetting the external labels.
+Only this marginal forgets which sampled vertex comes first.
+
+\begin{theorem}[Joint realization]\label{thm:joint}
+Assume the first marginal and address rule above.
+\renewcommand{\theenumi}{\alph{enumi}}
+\begin{enumerate}
+\item The limits $\mu,P$ occur along a subsequence if and only if
+\begin{equation}\label{eq:budget}
+                         I_+\le K_\mu,\qquad I_-\le K_\mu .
+\end{equation}
+\item For $M>0$, one may prescribe in addition the joint law $\QQ$
+of sampled vertices if and only if the stated array requirements hold
+and, for each $\tau$,
+\begin{equation}\label{eq:root}
+ K_0 Q_\tau\big|_{\rm finite}
+   =\int\sum_{l\in\tau}\sum_{j=1}^{|L_l|}
+     \delta_{(L_{l,j},u,B,l,j)}\,dP(u,B).
+\end{equation}
+Here the left side is restricted to finite roots, with the
+own ordered entry and address retained. These equalities imply \eqref{eq:budget}, since dissociation gives
+the product law on two types, with unordered projection $K_\mu/K_0$.
+\item In either case there are realizations for all sufficiently large
+$n$. Without pointwise requirements one may prescribe any nonnegative
+integer cardinalities $k_n/\sqrt n\to M$.
+\item On finitely many integer intervals in the actual sum or positive
+difference range one may require at least a fixed number of
+representations at \emph{every} address, capped at its capacity in $I_n$.
+Allow different fixed demands on different intervals, with overlaps
+taking the maximum within each convention. Assume the interval
+endpoints divided by $n$ converge. The only additional condition is
+that the corresponding limiting lists have at least the required lengths
+almost everywhere in the interiors of the limiting intervals. Here
+$|A|=M\sqrt n+o(\sqrt n)$. Both sum conventions can be required at once, regardless of which
+one is recorded. We do not prescribe exact cardinality in this option.
+\end{enumerate}
+\end{theorem}
+
+For clarity, at sum $s$ put $h=\min(s,2n-s)$. The capacities with and
+without the diagonal are $\lfloor h/2\rfloor+1$ and
+$\lfloor(h+1)/2\rfloor$. At positive difference $d$ the capacity is
+$n+1-d$. A collapsed interval has no limiting interior but its integer
+demands still apply.
+
+\begin{proof}[Necessity and reduction to the rooted case]
+Each actual address omitted by \eqref{eq:fold} has $O(|A|)$ entries and
+only boundedly many addresses are omitted. Diagonal entries have total
+mass $O(|A|/n)$. Riemann summation and the closed address relations
+give the marginal and support assertions. The total mass of entries
+is bounded, so tuple lengths are tight. The unordered distinct pairs,
+with weight $1/n$ each, converge in type to $K_\mu$. Cut off at
+$|B|\le R$ before counting entries and then increase $R$ to get
+\eqref{eq:budget}. At fixed cutoff, counting by entries or by uniform
+pairs gives the same rooted measure up to the factor
+$\binom{|A|}{2}/n\to K_0$ and negligible diagonals. This proves
+\eqref{eq:root}. Sampling with replacement gives independence on
+disjoint label sets, at error $O_r(1/|A|)$ for $r$ labels.
+Continuity gives \eqref{eq:own}, since replacing $n$ by $N$ costs
+$O(1/n)$. Interior capacities diverge locally uniformly, giving the
+pointwise necessity by bounded length tests away from interval ends.
+
+Conversely, under \eqref{eq:budget} sample independent vertex types
+from $\mu/M$. Given the unordered pair of types, choose a finite root
+with probability $dI_\tau/dK_\mu$, disintegrating the right hand side
+of \eqref{eq:root} over its unordered endpoints for the conditional
+record. Break ties between identical types uniformly. Otherwise use
+an infinite root with any fixed mark and a fair order. Always impose
+\eqref{eq:own}. Independent extra randomization per pair and operation
+gives one admissible array. All these spaces are standard Borel.
+For zero source the lists are empty almost everywhere and positive
+demands lie on finitely many intervals of length $o(n)$, handled by
+Lemma~\ref{lem:repair}. It remains to realize a given array.
+\end{proof}
+
+The infinite-root requirement matters. With $\mu=\delta_0$ in the
+unmarked model, empty tuples and two infinite roots, both sides of
+\eqref{eq:root} vanish. Reporting $1/3$ at either root is impossible.
+
+\subsection{What can be prescribed}
+Let $\rho$ be the real marginal of $\mu$, let $\widetilde\rho$ be its
+reflection in zero and write $f_\pm$ for the densities of the absolutely
+continuous~parts~of
+\[
+        \nu_+=\tfrac12\rho*\rho,\qquad
+        \nu_-=(\rho*\widetilde\rho)|_{(0,1]} .
+\]
+The positive half of the signed difference already counts each
+unordered pair once. Any mass at difference zero is unavailable at a
+typical positive address.
+
+\begin{corollary}\label{cor:region}
+At fixed source any joint law of the six lengths conditional on $u$
+is possible exactly when its six conditional means are bounded by
+$f_\tau$ at the respective real addresses almost everywhere.
+In particular the attainable pairs of normalized sumset and
+difference-set sizes form the rectangle
+\[
+ [0,\int_0^2\min(1,f_+)]\ \times\
+ [0,2\int_0^1\min(1,f_-)] .
+\]
+\end{corollary}
+\begin{proof}
+Project \eqref{eq:budget} onto addresses. In each operation the column
+ranges partition the real range up to endpoints, with unit absolute
+Jacobian. For the converse, draw endpoints for each entry from the
+disintegration of the pair measure at that real address. The mean bounds
+give domination even when the projected measure has a singular part.
+Choose Bernoulli lengths with probabilities proportional to the displayed
+truncations to obtain the whole rectangle. The second side doubles
+positive differences and the single zero is negligible.
+\end{proof}
+
+The rectangle for $\rho=dx$ follows from $f_+(s)=\min(s,2-s)/2$ and
+$f_-(d)=1-d$. Maximizing the second side over measures of mass $c$
+gives a variational expression for the classical maximum difference
+curve. Indeed along any sequence of maximizers compactness gives a
+subsequence of point and list laws, while every fixed source has
+all-scale realizations with the required cardinalities. This argument
+does not imply that the two maxima over sources have a common optimizer.
+
+\subsection{Two steps modulo the window}
+Take $\rho=dx/\sqrt2$ with no marks and omit diagonals. At each $u$
+choose just one nonempty list, of length one, with probabilities
+\[
+ (p_1,\ldots,p_6)=
+ \big(u/4,(1-u)/4,(1-u)/4,u/4,(1-u)/2,u/2\big).
+\]
+These are exactly the six density bounds in Corollary~\ref{cor:region}.
+The first four add to $1/2$, as do the last two. Alternatively, with
+probability $1/2$ take all lists empty and otherwise choose one
+singleton on each side independently with conditional weights $2p_i$
+within that side. Draw the entries by the same disintegrations in both
+models. Each side separately has the same law as before.
+A nonempty tuple corresponds precisely to reaching both $U$ and $-U$
+by two signed steps from distinct elements. Emptiness is a continuous
+test, and at most two self-inverse residues are omitted. Thus the two
+limiting proportions are $1$ and $1/2$ at the same size
+$\lfloor\sqrt{n/2}\rfloor$. The first conclusion allows $o(N)$ holes.
+
+\subsection{A short list in a long tuple}\label{sec:short}
+For $M>0$ there are $O(|A|^2/R)$ tuples of total length exceeding $R$.
+At most $6J$ entries in each belong to lists of length at most $J$.
+Thus a random pair, for either sign, sees such a short list in a long
+tuple or an exceptional address with probability
+\begin{equation}\label{eq:cut}
+                         O(J/R+1/|A|).
+\end{equation}
+For fixed $J$ first let $n$ and then $R$ tend to infinity. This
+allows passage from a rooted tuple to its own rooted list on every
+bounded layer, sending the infinite tuple root to infinity. For
+fixed samples take a finite union bound. In particular weak convergence
+of tuples alone would not justify this step by continuity.
+
+\begin{proof}[Proof of Theorem~\ref{thm:array}]
+Necessity follows by sampling with replacement as before.
+For sufficiency use $\rho=dx$, omit diagonals and use trivial marks.
+Let $\alpha_{\tau,j}$ be the one-edge probabilities for the prescribed
+multiplicity in operation $\tau$. At the physical address $t$ choose
+length $j$ with probability
+\[
+                  f_\tau(t)\alpha_{\tau,j}/j,\qquad 1\le j<\infty,
+\]
+and otherwise choose zero. This is possible since $f_\tau\le1$.
+Conditional on length, take independent entries from $K_\mu$
+disintegrated at $t$ for that operation, smaller endpoint first.
+Take the columns independent given $u$.
+
+Draw independent uniform positions and independently draw the
+prescribed array. For each finite multiplicity $j$, insert the edge
+at a uniformly chosen index of its own column of length $j$, filling
+the remaining entries and the other columns by the preceding rules.
+The positions determine the physical address and column almost surely.
+For infinite multiplicity use the infinite root with its own data
+and address. The extra choices are independent over edges and signs,
+preserving exchangeability and dissociation.
+For each index in a length-$j$ column the pointed mass on the left
+of \eqref{eq:root} has density $f_\tau(t)\alpha_{\tau,j}/j$ in $t$,
+since $K_0=1/2$ and the edge has the disintegrated law there.
+This is exactly the mass from enumerating that index on the right,
+with identical conditional companions. Apply
+Theorem~\ref{thm:joint}(b,c) and \eqref{eq:cut}.
+For the triangle example the construction uses only the individual
+multiplicity marginals to form $P$. Each one-sign rooted array
+and the full two-root law on one pair are consequently the same
+in the two models.
+\end{proof}

@@ -1,0 +1,167 @@
+\section{Circulant graphs of diameter two}\label{sec:circulants}
+
+For a finite abelian group $G$ and $S=-S\subseteq G\setminus\{0\}$,
+join $x$ to $x+s$ for $s\in S$. This gives a simple undirected
+Cayley graph of degree $|S|$. It is a circulant if $G$ is cyclic.
+Write $CC(d,2)$ and $AC(d,2)$ for the maximum orders of such graphs
+of degree exactly $d$ and diameter exactly two, over cyclic and
+abelian groups respectively.
+
+\begin{theorem}[Degree and diameter]\label{thm:circulants}
+\[
+ \lim_{d\to\infty}\frac{CC(d,2)}{d^2}
+ =\lim_{d\to\infty}\frac{AC(d,2)}{d^2}=\frac12 .
+\]
+\end{theorem}
+
+Lewis \cite[Theorem~6]{Lewis} and Bevan, Erskine and Lewis
+\cite[Theorem~4 in the preprint]{BEL} give
+$\liminf_{d\to\infty}CC(d,2)/d^2\ge0.35820$.
+Lewis \cite[Theorem~2]{Lewis} proved an
+upper coefficient of $3/8$ for a particular direct product
+construction. From data through degree 23 he tentatively suggested
+the same coefficient for circulants in general \cite[Section~6]{Lewis}. Theorem~\ref{thm:circulants} rules out the
+latter value without affecting the bound for that construction.
+
+For abelian groups see Pott and Zhou \cite{PZ} and Zhang and Ge
+\cite[Theorem~3.1]{ZG}. Zhang and Ge pair a finite signed covering
+with lines of different slopes in a plane. Barritz
+\cite[Lemma~2]{Barritz} gives a version for composite moduli and
+reports a provisional lower coefficient of $12/25$ for odd-order
+abelian groups with degree at most $d$ and diameter at most two
+\cite[Theorem~1 and Section~4]{Barritz}. This also allows exact
+even degrees. In fact, the abelian limit alone follows by combining
+the line construction with binary covering codes, as explained below.
+Our point here is to attain the bound in cyclic groups. We start with
+an incomplete covering and pay separately for the missing residues.
+
+\begin{proof}
+Put $B=S\cup\{0\}$. The graph has diameter at most two precisely
+when $B+B=G$. Counting unordered pairs with repetition gives
+\[
+                  CC(d,2)\le AC(d,2)\le \binom{d+2}{2}.
+\]
+We construct circulants for the reverse asymptotic bound.
+
+\smallskip\noindent\emph{Almost covering a small modulus.}
+For $A=\{a_1,\ldots,a_k\}\subseteq\ZZ/m\ZZ$ put
+\[
+ F=\{\alpha a_i+\beta a_j:i\ne j,\ \alpha,\beta\in\{1,-1\}\},
+ \qquad h=m-|F|.
+\]
+The first law in Section~2.4 gives sets for both parities of $m$
+with
+\begin{equation}\label{eq:seed}
+                  k\sim\sqrt{m/2},\qquad h=o(m).
+\end{equation}
+Indeed, take $n=m-1$ and source $dx/\sqrt2$, omitting diagonal sums.
+The four sum densities add to $1/2$ at each folded address, and the
+two positive difference densities also add to $1/2$.
+Choosing just one singleton with these six probabilities is allowed by
+Corollary~\ref{cor:region}. By Theorem~\ref{thm:joint}(c) the realization
+is available for all large $m$. The indicator of emptiness is continuous,
+so only $o(m)$ folded addresses are empty. Each nonempty one gives
+both residues $U,-U$ in $F$, and at most two self-inverse residues
+lie outside this test. We have used no pointwise demand.
+
+\smallskip\noindent\emph{Enlarging a fixed set.}
+Fix one such $m,A$ with $k\ge2$, and put $L=\operatorname{lcm}(1,\ldots,k)$.
+For a large integer $q\equiv1\pmod{2L}$ let $C=(q-1)/2$ and
+$u_i=iL^{-1}\pmod q$. In $\ZZ/q^2\ZZ$ use the symmetric sets
+\[
+ T_i=\{(1+qu_i)x:x\in\ZZ,\ |x|\le C+L\}.
+\]
+For $i\ne j$ we have $T_i+T_j=\ZZ/q^2\ZZ$. Here is the carry
+correction, a special case of the argument in Lemma~\ref{lem:buffer}.
+Write the target as $t_0+qt_1$ with both digits in $[-C,C]$.
+Solve
+\[
+             x+y\equiv t_0,\qquad u_ix+u_jy\equiv t_1\pmod q .
+\]
+The determinant is a unit since $i-j$ divides $L$ and $(L,q)=1$.
+For the centred solutions we have $x+y=t_0+cq$, $|c|\le1$.
+Subtract $cL/(i-j)$ from $x$ and add it to $y$. The low sum stays
+fixed, the high sum changes by $-c$ modulo $q$, and both parameters
+stay in the enlarged interval. This proves the assertion, also with
+either sign on each set by symmetry.
+
+In $G=\ZZ/(mq^2)\ZZ$ take all the sets $\pm(a_i+mT_i)$, using
+fixed integer representatives for the $a_i$. For $0\le r<m$
+in $F$ write $\alpha a_i+\beta a_j=r+mc'$ with $i\ne j$.
+Every $r+mz$ is covered by choosing high digits with signed sum
+$z-c'$ modulo $q^2$. No coprimality between $m$ and $q$ is needed.
+
+\smallskip\noindent\emph{Filling the missing fibres.}
+If $h>0$ put $b=\lceil q\sqrt h\rceil$. Add the following elements
+and their negatives.
+\[
+ \{mu:0\le u<b\},\qquad
+ \{r+mbv:0\le r<m,\ r\notin F,\ 0\le v\le\lfloor(q^2-1)/b\rfloor\}.
+\]
+The first set serves all missing residues, since every $0\le z<q^2$
+has the form $u+bv$ in these ranges. The cost is at most
+$2b+2h(q^2/b+1)\le4q\sqrt h+2h+2$. For $h=0$ skip this step.
+Take the union and remove zero to obtain $S$. Zero remains available
+in $B$, so $B+B=G$. Since $|T_i|\le q+2L$,
+\[
+              |S|\le(2k+4\sqrt h)q+4kL+2h+2.
+\]
+
+\smallskip\noindent\emph{Exact degrees.}
+Use odd $m$ for even $d$ and even $m$ for odd $d$. Keeping the
+chosen set fixed, take the largest $q\equiv1\pmod{2L}$ with
+\[
+        q\le\frac{d-4kL-2h-4}{2k+4\sqrt h}.
+\]
+For every sufficiently large $d$ of the chosen parity this gives
+$|S|\le d-2$ and
+\[
+      |G|=mq^2=\frac{m}{(2k+4\sqrt h)^2}d^2+O_m(d)>d+1,
+\]
+since the progression has fixed step. For odd $|G|$ the set $S$
+has even size. For even $|G|$ include the unique nonzero involution
+if absent, making the size odd. In either case the unused nonzero
+elements now occur in inverse pairs. Add enough pairs to reach
+degree $d$. The covering persists and the graph is not complete,
+so its diameter is exactly two.
+
+Thus for each parity the lower limit of $CC(d,2)/d^2$ is at least
+$m/(2k+4\sqrt h)^2$. Now let $m$ tend to infinity through the
+corresponding parity in \eqref{eq:seed}. Both bounds tend to $1/2$.
+\end{proof}
+
+The orders $mq^2$ are chosen as part of the construction.
+The theorem does not prescribe a graph at every given order.
+
+\subsection*{Comparison with binary covering codes}
+For clarity we give the separate deduction for abelian groups.
+The binary linear codes of Kohlmeyer and Kruer \cite[Theorem~1.1]{KK} have
+lengths $s\to\infty$. Let $H$ be the syndrome space, the image
+of a parity-check matrix. Then $|H|\sim s^2/2$ since the covering
+density satisfies
+$(1+s+\binom{s}{2})/|H|\to1$. Covering radius at most two means
+that every syndrome is the sum of at most two distinct indexed
+columns. Append two zero columns to obtain $h_1,\ldots,h_{s+2}$
+so that two distinct indices always suffice.
+
+Apply the line construction of \cite{ZG} as in the proof of
+\cite[Lemma~2]{Barritz}. That lemma is stated for odd-order groups,
+but the following calculation works here. Fix the code and take
+$u\equiv1\pmod{2(s+1)!}$. In $H\times(\ZZ/u\ZZ)^2$ take
+\[
+           \{(h_i,t,it):1\le i\le s+2,\ t\in\ZZ/u\ZZ\}
+           \setminus\{0\}.
+\]
+This set is symmetric since $-h_i=h_i$. The two chosen lines span
+the plane since their slope difference is a unit. Thus adding zero
+back gives a two-fold sum covering the group. For large $d$ take
+the largest such $u\le d/(s+2)$, so $u\sim d/(s+2)$.
+The degree is at most $(s+2)u\le d$.
+For sufficiently large fixed $s$ at most $s$ of the $|H|-1$ nonzero
+involutions in $H\times\{(0,0)\}$ have been used, so we can add
+one if the deficit is odd. There are $\lvert H\rvert(u^2-1)$ non-self-inverse elements.
+Hence we can complete to degree $d$ in inverse pairs. The order
+$|H|u^2$ exceeds $d+1$ and gives a lower limiting coefficient
+$|H|/(s+2)^2$, tending to $1/2$ as the code varies.
+These groups are noncyclic. The proof of
+Theorem~\ref{thm:circulants} uses no coding result.

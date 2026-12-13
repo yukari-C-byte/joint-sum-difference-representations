@@ -1,0 +1,45 @@
+\subsection{Shared records}
+Fix feasible $\mu,P$ with $M>0$, leaving $\QQ$ free, and
+write $p_\tau=dI_\tau/dK_\mu$.
+Given the unordered types, the probability $b$ of two finite roots
+can be any measurable function satisfying
+\[
+          (p_++p_--1)_+\le b\le\min(p_+,p_-)
+                         \quad K_\mu\text{-a.e.}
+\]
+Indeed the four conditional masses are $b,p_+-b,p_--b,1-p_+-p_-+b$.
+Use these flags in the reduction above and draw each finite record
+conditionally as there.
+
+Suppose each distinct pair must use a common order and mark.
+Let $J_\tau$ count visible ordered marked entries in $E^2\times C$
+and let $\pi_C$ forget order and mark. Take the meet and join by
+minimum and maximum of densities relative to $J_++J_-$.
+The additional criterion and the revised upper bound on $b$ are
+\[
+       (\pi_C)_\#(J_+\vee J_-)\le K_\mu,\qquad
+       b\le h:=d(\pi_C)_\#(J_+\wedge J_-)/dK_\mu .
+\]
+Indeed a weak limit of all common records weighted by $1/n$
+dominates both $J_\tau$ by truncation and projects to $K_\mu$.
+By \eqref{eq:root} the measure of doubly finite records, scaled by
+$K_0$, lies below the meet. Conversely the join condition says
+exactly that the old lower bound is at most $h$. Allocate
+$\eta=((b/h)\circ\pi_C)(J_+\wedge J_-)$ to doubly finite pairs
+(with $0/0=0$), and $J_\tau-\eta$ to pairs finite only for $\tau$.
+Lift the remaining $(1-p_+-p_-+b)K_\mu$ by a fair order and fixed mark.
+Normalize by $K_0$, disintegrate over unordered types and match ties
+by one fair coin. At each finite flag complete the root by
+\eqref{eq:root} conditional on the common record. Independent extra
+choices across pairs suffice. Section~\ref{sec:integers} copies both
+orders and marks even at contaminated addresses. Impose agreement
+also on all remaining pairs and edits. The two options are unchanged.
+For common order alone first forget marks and then draw them with
+the individual roots. At zero mass all records may be chosen alike
+across signs.
+
+If $\QQ$ is prescribed, the common-record requirement is instead
+imposed directly on the two own records of each edge, even at
+infinite roots. Order here refers to sampled labels, including when
+the two types coincide. This agreement is necessary by closedness
+and sufficient by the same copying rule.

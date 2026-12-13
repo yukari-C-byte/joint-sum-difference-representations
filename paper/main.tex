@@ -1,0 +1,189 @@
+\documentclass[letterpaper,10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\input{pdftext}
+\usepackage[unicode,hidelinks,pdfstartview={},pdfstartpage={},
+  pdfauthor={Discovery Lab},pdftitle={Joint Limits of Sum and Difference Representations of Integer Sets},
+  pdfsubject={Discovery Lab research manuscript, version 1.0.0},
+  pdfkeywords={Representation functions, sumsets, difference sets, exchangeable arrays,
+  additive energy, circulant graphs, degree--diameter problem}]{hyperref}
+\allowdisplaybreaks[2]
+\hyphenation{OpenAI Codex Theorem Theorems Corollary Proposition Lemma}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dd}{\operatorname{dist}}
+\newcommand{\fold}[1]{\dd(#1,\ZZ)}
+\newcommand{\ap}{\mathcal A}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\dav}[2]{\href{https://github.com/1337isnot1337/solved-conjectures/tree/4480a4d4a64d9e7940429b6200fd5cc80c02d958/results/#1}{#2}}
+
+\title[Sum and difference representations]{Joint Limits of Sum and Difference\\
+  Representations of Integer Sets}
+\author{Discovery Lab}
+\thanks{Discovery Lab is an independent project for AI-driven research under human supervision.}
+\date{December 13, 2026. Research manuscript, version 1.0.0.}
+\subjclass[2020]{Primary 11B13; Secondary 11B30, 60G09, 05C25, 05C12}
+\keywords{Representation functions, sumsets, difference sets, exchangeable arrays,
+  additive energy, circulant graphs, degree--diameter problem}
+\begin{document}
+\begin{abstract}
+Each distinct pair in a set of integers contributes to a sum and a positive
+difference. We characterize the joint weak limits of the complete lists
+of representations for sets of order $\sqrt n$ in $[0,n]$. We group addresses up to
+sign modulo $n+1$. Subject to consistency of addresses and entries,
+two separate bounds on the measures of visible pairs suffice.
+For samples of vertices these become two counting identities on
+a single exchangeable dissociated array with the prescribed point law.
+With uniform limiting positions and $\lfloor\sqrt n\rfloor$ points,
+every exchangeable dissociated array of multiplicity pairs is attainable. We also determine which
+integer linear maps from $2r$ inputs to $r$ outputs must have images
+of order $n^r$. For any prescribed admissible data, a single realization
+makes all other fixed maps of these dimensions simultaneously sparse.
+As an application of the joint limits, we prove that the maximum
+order of a circulant graph of degree $d$ and diameter two is
+$(1/2+o(1))d^2$. This also gives the abelian Cayley graph
+limit, which follows separately from binary covering codes.
+\end{abstract}
+\maketitle
+\raggedbottom
+\emergencystretch=1.5em
+\displaywidowpenalty=10000
+\postdisplaypenalty=5000
+
+\section{Two ways to sample representations}
+Let $A\subset I_n=\{0,\ldots,n\}$. For $a<b$ in $A$ write
+\[
+ m^\pm(a,b)=\#\{(c,d)\in A^2:c<d,\ d\pm c=b\pm a\}.
+\]
+Choose three distinct elements of $A$ uniformly. On each of the
+three edges ask whether exactly one of its two multiplicities is one.
+How often is the number of affirmative answers even?
+We will give two sequences of sets for which the limiting answers
+are $1/2$ and $1$, although each operation separately has the same
+statistics on samples of every fixed size, and even the joint
+observation on one edge agrees.
+
+Here is the general result behind this example. Put
+$\overline{\mathbb N}_*=\{1,2,\ldots\}\cup\{\infty\}$ with its
+one-point compactification. A random array on unordered pairs is
+\emph{exchangeable} if its law is invariant under finite permutations
+of the vertices, and \emph{dissociated} if restrictions to disjoint
+finite vertex sets are independent.
+\begin{theorem}[Multiplicities on sampled pairs]\label{thm:array}
+For $|A_n|=\lfloor\sqrt n\rfloor$, the possible limiting laws of the
+array $(m^+,m^-)$ on uniform samples without replacement are exactly
+the exchangeable dissociated array laws with values in
+$\overline{\mathbb N}_*^2$. Convergence is joint on each fixed sample.
+Every such law can be attained for all large $n$, with the sampled
+positions divided by $n$ tending to independent uniform points
+independent of the limiting array.
+\end{theorem}
+
+Indeed, let independent fair bits $X_{ij}$ indicate unique sums.
+For unique differences use either independent fresh bits or
+$Y_{ij}=X_{ij}\oplus Z_i\oplus Z_j$, where the $Z_i$ are independent
+fair vertex bits independent of the $X_{ij}$. Encode failure by
+multiplicity two. In the second model the $Y_{ij}$ are still
+independent fair bits, even conditional on the vertex bits.
+On one edge $X_{ij}$ and $Y_{ij}$ are independent. But in the second
+model the three disagreements have even parity by cancellation.
+The bits specify a law. The test itself uses only integer arithmetic.
+
+A different experiment chooses an address. With $N=n+1$, how many
+residues can one reach in two steps of the form $\pm a,\pm b$ with
+$a\ne b$ in $A$? To test reachability of $U$, $0<U<N/2$, inspect
+the sums $U,N-U,N+U,2N-U$ and positive differences $U,N-U$.
+This explains our choice of six lists at one \emph{folded address}.
+Even when the four sum lists have a fixed joint law and the two
+difference lists do too, the reachable proportion can tend to
+either one or one half (Section~2.4).
+
+The first possibility leads to an extremal graph problem. A symmetric
+set of steps in a cyclic group defines a circulant graph. To obtain
+diameter two we must reach \emph{every} residue in at most two steps.
+A limiting proportion of one still allows $o(N)$ missing residues. Adding a generator
+for each of them could cost more than the entire set of steps,
+whose size is only of order $\sqrt N$. In Section~\ref{sec:circulants}
+we enlarge the group and use a common set of generators to help
+cover all the missing fibres. For every sufficiently large
+degree $d$ this gives a circulant of diameter two and order
+$(1/2+o(1))d^2$, attaining the leading term of the counting bound
+even for abelian Cayley graphs (Theorem~\ref{thm:circulants}).
+
+Theorem~\ref{thm:joint} treats both experiments together. The list
+seen from a pair is sampled in proportion to its length. One must keep
+track of the same pair at two generally different folded addresses.
+We prove sufficiency by planning whole lists, then decoding both uses
+of the pair with a single choice of integer points.
+Theorem~\ref{thm:matrix} asks how much arithmetic these observations
+force. For example, every nonzero rational projection of
+\[
+           (x_1+x_3+x_4,\ x_2+x_3-x_4),\qquad x_i\in A,
+\]
+can take at least a constant times $n$ values while the joint image
+has size $o(n^2)$. The joint image can also have order $n^2$
+with the very same limiting observations.
+
+\input{statement}
+\input{coupling}
+\input{comparison}
+\input{phase}
+\input{sampling}
+\input{labels}
+\input{buffers}
+\input{integers}
+\input{systems}
+\input{extra}
+\input{circulants}
+
+\section*{Further questions}
+Which data admit a realization with bounded normalized energy?
+A more restrictive question asks for uniform integrability of the
+squared list lengths. At a diverging root one could also try to
+retain the rank of the sampled entry and some of its neighbours.
+Our construction controls fixed length layers. It does not prescribe
+the internal structure of long lists or complete representation laws
+for a third linear form.
+
+\section*{Research contributions and verification}
+\noindent\textbf{Contributions.}
+Codex developed the results and proofs, searched the literature,
+wrote the finite checks and prepared the manuscript. Separate Codex
+reviews examined the arguments, including the application to circulants,
+and their relation to earlier work.
+ChatGPT helped coordinate the research and assess the findings.
+The human project lead set the objectives, made the research
+decisions and supervised the work and its verification.
+
+\smallskip\noindent\textbf{Verification status.}
+The mathematical proofs have undergone multiple rounds of internal
+AI-assisted review. Finite computational checks have been performed and
+reproduced within the project, but the proofs do not depend on these
+checks. The results have not yet been formally verified in Lean. Given
+the scope and technical complexity of the proofs, a complete
+formalization would require substantial additional work. We leave this
+as a possible direction for future work. The manuscript has not yet
+undergone human peer review.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

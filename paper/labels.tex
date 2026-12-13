@@ -1,0 +1,147 @@
+\section{Using one pair twice}\label{sec:labels}
+A signed candidate has one word in its block. A second use of its
+support has different relative signs and can have a different word.
+We build two layers of labels. The first reads a common word and
+produces $T$ solutions for every row carrying it on the retained requests.
+The second reduces these solutions to one for most of those requests,
+with at least one available on each of them. Both layers are attached to points.
+
+\subsection{Reading a bit by a quadratic form}
+For each good block and each of the $\ell$ bits use a separate copy
+of the following construction over a sufficiently large
+$K=\FF_{3^a}$. The active vertices are the matching in this block.
+Use the same nondegenerate quadratic form $C_0$ on $K^3$, the sum
+of three squares, for all its edges. There is a nondegenerate line
+$H_1$ of either square class, since the two sets of squares and
+$c$ minus squares have sizes $(|K|+1)/2$ and intersect for any $c$.
+For each bit choose such a line and decompose orthogonally into
+nondegenerate lines $H_1\perp U_1\perp V_1$. Use the line corresponding
+to the candidate's bit. Before applying signs the two graph points are
+\[
+ (x+u,2C_0(x)+C_0(u)),\qquad (y+v,2C_0(y)+C_0(v)),
+\]
+where $x,y\in H_1$, $u\in U_1$, $v\in V_1$. Divide each entire graph
+point by its own sign for this candidate. Enlarge by the construction
+in Section~\ref{sec:phase} to accommodate all inactive vertices. The
+padding variables play no role in the graph heights.
+
+Reading the designated signs gives front $w=x+y+u+v$ and height $t$
+satisfying
+\begin{equation}\label{eq:square}
+                     t-C_0(w)=C_0(x-y).
+\end{equation}
+For fixed $w$ we know $u,v,x+y$. Unless the left side is zero its
+square class selects one bit, with exactly two solutions for that bit,
+interchanged by swapping $x,y$. Both endpoints change.
+For the other operation on this support, after a possible global
+negation, the front is $x-y+u-v$ and the height is
+$2(C_0(x)-C_0(y))+C_0(u)-C_0(v)$. Once $x-y\ne0$ is fixed the
+height is an invertible affine function of $x+y$ on the line. Thus
+outside one front hyperplane the other operation has exactly one
+solution, also with $x\ne y$. Every allowed support outside this
+block's matching uses at most one active vertex by inducedness
+and has a unique solution everywhere.
+
+Take the product of these spaces and expand over $\FF_3$, giving
+$Y=\FF_3^{a_Y}$ with $a_Y$ even. Each ancestor has $3^{a_Y/2}$
+possible labels, each defining a \emph{fine vertex}. A support has
+one or two designated blocks if it is registered at least once.
+Retain only pairs of fine vertices with such an allowed support and
+$x\ne y$ at every bit of all its designated blocks, measured before
+division by signs. A support with no designation will not be needed.
+
+\subsection{Exchange orbits}
+For one support, swap the two line variables independently at each
+designated bit, holding all other variables fixed. The resulting
+orbits partition the retained pairs. Each orbit is a matching, since
+a change alters both endpoints. Taking opposite ends from two different
+states gives equality of the line variables at some bit, a discarded
+pair. A different support cannot have both ends among these vertices.
+Thus the orbit is an induced matching in the graph of all retained
+fine pairs.
+
+Order the elements of each line arbitrarily. Comparing the two
+variables yields a binary word for each designated block in the
+fixed order of the ancestors. For two blocks take the bitwise sum
+modulo two of their comparison words. Otherwise take the single
+word. Map the $T$ resulting values onto $Q+1$ slots by any surjection.
+For a fixed requested row the solutions of \eqref{eq:square} at its
+own bits range over all $T$ choices within one orbit, with any other
+comparison word fixed by the opposite-sign reading. Hence both uses
+of the pair traverse all slots.
+
+\subsection{Private planes for induced matchings}
+We give a direct two-variable construction. Inducedness makes it
+enough to annihilate the projections onto the local ends of crossing
+edges. This avoids any choice of a different label at a vertex when
+its role changes.
+
+\begin{lemma}\label{lem:slots}
+Let a finite simple graph be partitioned into induced matchings,
+each with edges assigned to the $Q+1$ lines of a private copy of
+$\FF_Q^2$. An edge has one assigned line. There is a common space
+$Z'=\FF_3^{a_Z}$, $a_Z$ even, with disjoint coordinate planes
+$\FF_Q^2$ for those matchings and a linear subspace at each vertex
+of size $3^{a_Z/2}/\sqrt Q$. For either sign at each end the two
+subspaces of an edge decompose a target uniquely if its private
+coordinate lies on the assigned line and do not represent it otherwise.
+\end{lemma}
+\begin{proof}
+Write $K_0'=\FF_Q$ and $W=(K_0')^2$. For one matching, call its
+incident vertices local. First choose slopes $t_i$ distinct in a finite
+extension $E'/K_0'$ and a $K_0'$-linear retraction $F:(E')^2\to W$
+such that $F P_{ij}|_W=0$ on every edge with $i$ local and $j$
+outside. Here $P_{ij}$ projects onto the line $(1,t_i)$ along
+$(1,t_j)$. To see this is possible, use independent indeterminates.
+On $(u,v)\in W$ the projection equals
+\[
+                 (1,t_i)\frac{v-t_j u}{t_i-t_j}.
+\]
+In a relation $w_0+\sum P_{ij}w_{ij}=0$ with vectors in $W$,
+clear denominators in the first coordinate and put $t_i=t_j$ for
+one edge. All other factors are nonzero polynomials after substitution
+since the edges are distinct and oriented from local to outside.
+This forces $v-t_j u=0$ identically for that edge, so $w_{ij}=0$.
+Thus also $w_0=0$. There are finitely many possible relations over
+the finite field. Avoid one nonzero numerator for each nontrivial
+relation and all slope coincidences in the infinite algebraic closure.
+The chosen values lie in a finite extension. Define $F$ by the desired
+rules on this direct sum and extend linearly.
+
+Each vertex has a free parameter $z_i\in E'$ for this matching.
+For a local edge choose a rank-one projection $D$ on $W$ with kernel
+its assigned line and let $D_i=D$ at both ends. For nonlocal vertices
+take $D_i=0$. Replace $x_i=(1,t_i)z_i$ by $x_i-D_i F x_i$.
+For an edge the unmodified sum $x$ ranges bijectively over $(E')^2$.
+On a nonlocal edge either both corrections vanish or the map is
+$x\mapsto x-D_i F P_{ij}x$. Its kernel lies in $W$, where it is
+the identity, so it is invertible. Inducedness excludes any other
+case. On a local edge the map is $1-DF$, with kernel $\mathrm{im}\,D$
+of dimension one over $K_0'$ and image characterized precisely by
+$Fx\in\ker D$. Use $W\oplus\ker F$ as coordinates.
+
+Take the direct sum over matchings and add a single global $K_0'$
+coordinate. For each local edge choose linear functionals on the two
+parameters in its matching that together read a generator of its
+one-dimensional kernel as $1$. The matching condition permits these
+choices simultaneously. Each vertex contributes the sum of its chosen
+readings to the global coordinate. For a given edge all blocks except
+its own are invertible, and the remaining kernel can now set the global
+coordinate arbitrarily and uniquely. Each incident vertex map is
+injective, and isolated vertices may use any subspace of the same size.
+If the extension degrees sum to $d$, the ambient dimension over $K_0'$
+is $2d+1$ and each vertex has $Q^d$ labels. Expanding over $\FF_3$
+gives the claimed sizes. The subspaces are unchanged by either sign.
+\end{proof}
+
+Apply the lemma with the exchange orbits as matchings. A uniform private
+plane request selects a unique line unless it is zero. Each repeated
+assignment beyond the first for a line costs a probability at most
+$1/Q$. Thus for the $T$ states of a requested row the probability of
+more than one successful state is at most
+\begin{equation}\label{eq:repeat}
+                   Q^{-2}+(T-Q-1)/Q .
+\end{equation}
+The test of membership uses just the private plane. This feature
+will allow other coordinates to receive different carry corrections
+for different fine pairs.

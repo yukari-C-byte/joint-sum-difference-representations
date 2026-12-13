@@ -1,0 +1,4 @@
+r L u v 289 12 0 4 targets 83521 extended OK 250563 missing 858 unique and stable 81227 certified subset 80945
+r L u v 289 12 1 4 targets 83521 extended OK 250563 missing 1140 unique and stable 44631 certified subset 6707
+r L u v 145 48 4 16 targets 21025 extended OK 63075 missing 564 unique and stable 10279 certified subset 1631
+r L u v 289 48 4 16 targets 83521 extended OK 250563 missing 1140 unique and stable 44631 certified subset 6707
