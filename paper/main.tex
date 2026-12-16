@@ -6,7 +6,7 @@
 \input{pdftext}
 \usepackage[unicode,hidelinks,pdfstartview={},pdfstartpage={},
   pdfauthor={Discovery Lab},pdftitle={Joint Limits of Sum and Difference Representations of Integer Sets},
-  pdfsubject={Discovery Lab research manuscript, version 1.0.0},
+  pdfsubject={Discovery Lab research manuscript, version 1.0.1},
   pdfkeywords={Representation functions, sumsets, difference sets, exchangeable arrays,
   additive energy, circulant graphs, degree--diameter problem}]{hyperref}
 \allowdisplaybreaks[2]
@@ -39,20 +39,21 @@
 \title[Sum and difference representations]{Joint Limits of Sum and Difference\\
   Representations of Integer Sets}
 \author{Discovery Lab}
-\thanks{Discovery Lab is an independent project for AI-driven research under human supervision.}
-\date{December 13, 2026. Research manuscript, version 1.0.0.}
+\date{December 16, 2026. Research manuscript, version 1.0.1.}
 \subjclass[2020]{Primary 11B13; Secondary 11B30, 60G09, 05C25, 05C12}
 \keywords{Representation functions, sumsets, difference sets, exchangeable arrays,
   additive energy, circulant graphs, degree--diameter problem}
 \begin{document}
 \begin{abstract}
-Each distinct pair in a set of integers contributes to a sum and a positive
-difference. We characterize the joint weak limits of the complete lists
-of representations for sets of order $\sqrt n$ in $[0,n]$. We group addresses up to
-sign modulo $n+1$. Subject to consistency of addresses and entries,
-two separate bounds on the measures of visible pairs suffice.
-For samples of vertices these become two counting identities on
-a single exchangeable dissociated array with the prescribed point law.
+Each unordered pair of distinct integers contributes to one sum and one
+positive difference. For sets of order $\sqrt n$ in $[0,n]$ we characterize
+the joint weak limits of the complete lists of representations.
+We group sums and differences by their residues modulo $n+1$ up to sign.
+Subject to consistency of addresses and entries, two separate bounds
+on the measures of visible pairs suffice. When we also prescribe the
+observations on sampled vertices, the corresponding conditions are two
+counting identities for a single exchangeable dissociated array with
+the prescribed point law.
 With uniform limiting positions and $\lfloor\sqrt n\rfloor$ points,
 every exchangeable dissociated array of multiplicity pairs is attainable. We also determine which
 integer linear maps from $2r$ inputs to $r$ outputs must have images
@@ -60,8 +61,8 @@ of order $n^r$. For any prescribed admissible data, a single realization
 makes all other fixed maps of these dimensions simultaneously sparse.
 As an application of the joint limits, we prove that the maximum
 order of a circulant graph of degree $d$ and diameter two is
-$(1/2+o(1))d^2$. This also gives the abelian Cayley graph
-limit, which follows separately from binary covering codes.
+$(1/2+o(1))d^2$. For abelian Cayley graphs in general, the same
+leading term also follows from binary covering codes.
 \end{abstract}
 \maketitle
 \raggedbottom
@@ -101,8 +102,8 @@ independent of the limiting array.
 Indeed, let independent fair bits $X_{ij}$ indicate unique sums.
 For unique differences use either independent fresh bits or
 $Y_{ij}=X_{ij}\oplus Z_i\oplus Z_j$, where the $Z_i$ are independent
-fair vertex bits independent of the $X_{ij}$. Encode failure by
-multiplicity two. In the second model the $Y_{ij}$ are still
+fair vertex bits independent of the $X_{ij}$. Assign multiplicity
+two whenever the corresponding bit is zero. In the second model the $Y_{ij}$ are still
 independent fair bits, even conditional on the vertex bits.
 On one edge $X_{ij}$ and $Y_{ij}$ are independent. But in the second
 model the three disagreements have even parity by cancellation.
@@ -158,31 +159,23 @@ with the very same limiting observations.
 \section*{Further questions}
 Which data admit a realization with bounded normalized energy?
 A more restrictive question asks for uniform integrability of the
-squared list lengths. At a diverging root one could also try to
-retain the rank of the sampled entry and some of its neighbours.
-Our construction controls fixed length layers. It does not prescribe
-the internal structure of long lists or complete representation laws
-for a third linear form.
+squared list lengths. When the total length of a rooted tuple tends
+to infinity, can one retain the rank of the sampled entry and some
+of its neighbours? Our construction controls each fixed length layer.
+It does not prescribe the internal structure of long lists or complete
+representation laws for a third linear form.
 
 \section*{Research contributions and verification}
-\noindent\textbf{Contributions.}
-Codex developed the results and proofs, searched the literature,
-wrote the finite checks and prepared the manuscript. Separate Codex
-reviews examined the arguments, including the application to circulants,
-and their relation to earlier work.
-ChatGPT helped coordinate the research and assess the findings.
-The human project lead set the objectives, made the research
-decisions and supervised the work and its verification.
+Under the direction of the human project lead, Codex developed the
+results and proofs, searched the literature, wrote the verification
+code and prepared the manuscript. ChatGPT helped assess the findings.
+Separate internal reviews by Codex examined the arguments and their
+relation to earlier work.
 
-\smallskip\noindent\textbf{Verification status.}
-The mathematical proofs have undergone multiple rounds of internal
-AI-assisted review. Finite computational checks have been performed and
-reproduced within the project, but the proofs do not depend on these
-checks. The results have not yet been formally verified in Lean. Given
-the scope and technical complexity of the proofs, a complete
-formalization would require substantial additional work. We leave this
-as a possible direction for future work. The manuscript has not yet
-undergone human peer review.
+Finite checks of selected carry calculations and small graph examples
+were reproduced within the project. The proofs do not rely on these computations.
+The results have not been formally verified in Lean, and the manuscript
+has not undergone formal human peer review.
 
 \bibliographystyle{amsplain}
 \bibliography{references}

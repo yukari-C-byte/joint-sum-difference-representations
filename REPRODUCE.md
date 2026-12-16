@@ -1,10 +1,10 @@
-# Reproducing version 1.0.0
+# Reproducing the manuscript and finite checks
 
-Extract the complete ZIP. Run the commands below from the directory containing [VERSION.json](VERSION.json). The scripts work offline with Python 3.10 or later and use only the standard library. The reference run used CPython 3.12.7 on Windows. The PDF build additionally needs TeX and a writable temporary directory.
+Run the commands below from the directory containing [VERSION.json](VERSION.json). The scripts work offline with Python 3.10 or later and use only the standard library. The reference run used CPython 3.12.7 on Windows. The PDF build additionally needs TeX and a writable temporary directory.
 
 ## 1. Check the files
 
-Compare the archive digest with a separately obtained copy of `SHA256SUMS-release.txt` before extracting. The manifest inside the ZIP checks consistency and cannot authenticate its own origin.
+For a published release, compare the archive digest with a separately obtained copy of `SHA256SUMS-release.txt` before extracting the ZIP. The local manifest checks consistency and cannot authenticate its own origin.
 
 ~~~sh
 python -I -B -X utf8 check_files.py --strict
@@ -46,3 +46,5 @@ python -I -B -X utf8 check_files.py --strict
 ~~~
 
 A matching PDF establishes reproducibility on that toolchain. The mathematical proofs and the [supplement](supplement/weak-seeds.md) are for readers to assess.
+
+The build retains the fixed timestamp of the first edition for reproducibility. The revision date appears on the first page.

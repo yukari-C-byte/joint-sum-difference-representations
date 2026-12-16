@@ -1,6 +1,6 @@
 # Joint Limits of Sum and Difference Representations of Integer Sets
 
-Discovery Lab · v1.0.0 · December 13, 2026 · [PDF](joint-sum-difference-representations.pdf)
+Discovery Lab · v1.0.1 · [PDF](joint-sum-difference-representations.pdf)
 
 ## Build
 

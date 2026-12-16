@@ -1,6 +1,8 @@
 # Joint Limits of Sum and Difference Representations of Integer Sets
 
-**Discovery Lab · Research manuscript · v1.0.0 · December 13, 2026**
+**Discovery Lab** · Research manuscript · [v1.0.1](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/tag/v1.0.1) · 16 December 2026
+
+[Download PDF](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/download/v1.0.1/joint-sum-difference-representations.pdf) · [Complete source ZIP](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/download/v1.0.1/joint-sum-difference-representations-v1.0.1.zip) · [Checksums](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/download/v1.0.1/SHA256SUMS-release.txt)
 
 [Read the paper (PDF, 30 pages)](paper/joint-sum-difference-representations.pdf) · [Source](paper/README.md) · [Results and scope](STATUS.md) · [How to cite](CITATION.md)
 
@@ -21,10 +23,8 @@ python -I -B -X utf8 check_files.py --strict
 python -I -B -X utf8 verify.py
 ~~~
 
-The first checks file integrity. The second replays [finite examples](checks/README.md). To rebuild the PDF with pdfLaTeX and BibTeX, see [Reproduction](REPRODUCE.md). The [edition notes](RELEASE.md) identify the files and their checksums.
+The first checks file integrity. The second replays [finite examples](checks/README.md). To rebuild the PDF with pdfLaTeX and BibTeX, see [Reproduction](REPRODUCE.md). The [release notes](RELEASE.md) describe the published files and their checksums.
 
-**Verification status.** The mathematical proofs have undergone multiple rounds of internal AI-assisted review. Finite computational checks have been performed and reproduced within the project, but the proofs do not depend on these checks. The results have not yet been formally verified in Lean. Given the scope and technical complexity of the proofs, a complete formalization would require substantial additional work. We leave this as a possible direction for future work. The manuscript has not yet undergone human peer review.
-
-Discovery Lab is an independent project for AI-driven research under human supervision. It is unaffiliated with OpenAI. This work is not an official OpenAI publication.
+**Contributions and verification.** Under human supervision, Codex developed the results and proofs, wrote the verification code and prepared the manuscript. ChatGPT helped assess the findings. The proofs underwent internal AI-assisted review. The project reproduced finite checks of selected carry calculations and small graph examples. The proofs do not rely on these computations. The results have not been formally verified in Lean, and the manuscript has not undergone formal human peer review. See [CREDITS](CREDITS.md) and [the scope of the checks](STATUS.md#evidence).
 
 The manuscript, supplement, documentation and data are licensed under CC BY 4.0. Code and configuration are licensed under Apache-2.0. See [license terms and font notices](LICENSE.md).

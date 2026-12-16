@@ -99,7 +99,7 @@ Assign each point its original vertex mark. For every pair of
 different ancestors keep its sampled orders and own marks for both
 operations. For pairs with the same ancestor choose arbitrary records.
 At accurate requests put the entries in plan order.
-Other lists can be ordered arbitrarily, retaining the own records.
+Order the other lists arbitrarily, keeping each pair's own records.
 By the pattern cells all entries of a good tuple approximate the
 planned ones. The plans have weights $1/(TH)$ up to the errors
 already bounded. Here $1/H$ comes from the $DB_*$ addresses per
@@ -169,8 +169,9 @@ before the accuracy of the seed increases.
 The number of ancestors is $(M+o(1))\sqrt{QH}$ and their copy
 counts are uniformly $(1+o_p(1))\sqrt{DB_*/Q}$. Hence the
 normalized cardinality tends to $M$ and the point law tends to
-$\mu$. Without hard demands we may insert or delete $o(\sqrt n)$
-points to obtain $k_n$ exactly. This or the repairs change only
+$\mu$. Without pointwise demands we may insert or delete $o(\sqrt n)$
+points to obtain $k_n$ exactly. This adjustment and the pointwise
+repairs each affect only
 $o(n)$ pairs and touch $o(n)$ tuples, with all unaffected orderings
 kept. Fresh marks may be arbitrary.
 

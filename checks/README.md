@@ -1,6 +1,6 @@
 # Finite checks for *Joint Limits of Sum and Difference Representations of Integer Sets*
 
-The two programs check examples from version 1.0.0. The proofs in the paper stand independently of the calculations.
+The two programs check examples retained from version 1.0.0. The proofs in the paper stand independently of the calculations.
 
 ## Run both checks
 

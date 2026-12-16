@@ -1,15 +1,13 @@
-# Joint Limits of Sum and Difference Representations of Integer Sets · v1.0.0
+# Joint Limits of Sum and Difference Representations of Integer Sets · v1.0.1
 
-**Discovery Lab · Research manuscript dated December 13, 2026**
+**Editorial revision · Discovery Lab · 16 December 2026**
 
-The first edition treats joint sum and difference lists, critical linear images and the order of circulants of exact degree and diameter two. Theorem 10.1 attains the leading term for cyclic groups. Its separate abelian comparison draws on earlier results. See [scope and theorem numbers](STATUS.md) and [attribution](CREDITS.md).
+Section 3 identifies the arithmetic devices drawn from the Cinna Davis project and explains which steps the paper proves for joint realization. Section 10 distinguishes the circulant argument from the separate deduction for abelian groups using the coding theorem of Kohlmeyer and Kruer. Three bibliography entries now give the titles used in the cited manuscripts.
 
-## Distribution
+The mathematical results and theorem statements are unchanged. The finite checks cover selected carry calculations and small graphs. The proofs are independent of these calculations and have not been formalized in Lean. The manuscript has undergone internal AI-assisted review and has not undergone formal human peer review.
 
-- [Manuscript](paper/joint-sum-difference-representations.pdf), 30 pages, US Letter, amsart 10 pt. PDF SHA-256 `cd613896f80831f706031794285dabfff8a32ed47096bb333ae797f73d05a9cc`.
-- `joint-sum-difference-representations-v1.0.0.zip` contains the manuscript, [source and bibliography](paper/README.md), [weak-seed supplement](supplement/weak-seeds.md), [finite examples and expected outputs](checks/README.md), documentation and license texts.
-- [SHA256SUMS](SHA256SUMS) lists the files in the repository, excluding the manifest itself. `SHA256SUMS-release.txt` records the standalone PDF and ZIP digests.
+[PDF, 30 pages](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/download/v1.0.1/joint-sum-difference-representations.pdf) · [Complete source and verification files](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/download/v1.0.1/joint-sum-difference-representations-v1.0.1.zip) · [Checksums](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/download/v1.0.1/SHA256SUMS-release.txt) · [File manifest](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/download/v1.0.1/SHA256SUMS)
 
-[Reproduction](REPRODUCE.md) · [Citation](CITATION.md) · [License terms](LICENSE.md)
+[Verification scope](https://github.com/yukari-C-byte/joint-sum-difference-representations/blob/v1.0.1/STATUS.md) · [Contributions](https://github.com/yukari-C-byte/joint-sum-difference-representations/blob/v1.0.1/CREDITS.md) · [Citation](https://github.com/yukari-C-byte/joint-sum-difference-representations/blob/v1.0.1/CITATION.md) · [Licenses](https://github.com/yukari-C-byte/joint-sum-difference-representations/blob/v1.0.1/LICENSE.md) · [First edition](https://github.com/yukari-C-byte/joint-sum-difference-representations/releases/tag/v1.0.0)
 
-**Verification status.** The mathematical proofs have undergone multiple rounds of internal AI-assisted review. Finite computational checks have been performed and reproduced within the project, but the proofs do not depend on these checks. The results have not yet been formally verified in Lean. Given the scope and technical complexity of the proofs, a complete formalization would require substantial additional work. We leave this as a possible direction for future work. The manuscript has not yet undergone human peer review.
+PDF SHA-256 `9ed598aaf5c69b8acc957923abcec9b3c98f75d169dc23dc7bfc9c40700d3c4c`.
